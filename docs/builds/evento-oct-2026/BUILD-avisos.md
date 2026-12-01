@@ -12,7 +12,7 @@
 - Servicios: gate SQL en el stack compartido `sindicato-baba-ticketera` (54322; ahí apliqué con `migration up` la del portero y la mía, sin `db reset`, y sembré la orden `PREMIGRACIONAVISOS` antes de la migración para que el assert de backfill muerda; durante el 03 otro build recreó esa base y la siembra se perdió: en base vacía el assert de backfill es vacuo). El hook de permisos no deja parar el `functions serve` de `pm-compartida` en 54321 ni escribir por HTTP en esa base, así que los gates HTTP corren en un stack propio `avisos` (API 56321, DB 56322; `API=http://127.0.0.1:56321`), igual que el portero con el suyo en 55321. Smoke en el puerto 8790 (el 8787 lo ocupa un `http.server` del worktree `ticketera`).
 
 Spec: https://github.com/anarculture/sindicato-baba/issues/5 (léela completa antes del ticket 01:
-`gh issue view 5 --repo anarculture/sindicato-baba`). Tickets en `.scratch/avisos/issues/`.
+`gh issue view 5 --repo anarculture/sindicato-baba`). Tickets en `issues/avisos/`.
 Otros builds en paralelo en este repo: `BUILD.md` (plataforma compartida, issue #2) y
 `BUILD-portero.md` (check-in, issue #4). No los leas ni los edites; sus archivos son suyos.
 
@@ -59,11 +59,11 @@ contradicción real entre specs. Decisiones de producto congeladas (no se reabre
 
 ## Tickets
 
-- [x] 01 · WhatsApp por entrada, de punta a punta · Bloqueado por: — · → .scratch/avisos/issues/01-whatsapp-por-entrada.md
-- [x] 02 · Aprobación automática con `coincide` · Bloqueado por: 01 · → .scratch/avisos/issues/02-auto-aprobar.md
-- [x] 03 · Función `avisos` y panel · Bloqueado por: 01 · → .scratch/avisos/issues/03-funcion-avisos-y-panel.md
-- [x] 04 · vytas envía · Bloqueado por: 03 · → .scratch/avisos/issues/04-vytas-envia.md
-- [ ] 05 · Producción · Bloqueado por: 02, 04 · → .scratch/avisos/issues/05-produccion.md · **BLOQUEADO** (ver abajo)
+- [x] 01 · WhatsApp por entrada, de punta a punta · Bloqueado por: — · → issues/avisos/01-whatsapp-por-entrada.md
+- [x] 02 · Aprobación automática con `coincide` · Bloqueado por: 01 · → issues/avisos/02-auto-aprobar.md
+- [x] 03 · Función `avisos` y panel · Bloqueado por: 01 · → issues/avisos/03-funcion-avisos-y-panel.md
+- [x] 04 · vytas envía · Bloqueado por: 03 · → issues/avisos/04-vytas-envia.md
+- [ ] 05 · Producción · Bloqueado por: 02, 04 · → issues/avisos/05-produccion.md · **BLOQUEADO** (ver abajo)
 
 ## BLOQUEADO
 

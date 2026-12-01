@@ -25,7 +25,7 @@
   así que el smoke corre en 8788. En la config local de ese stack se activaron `pago_movil_bnc` y `zelle`.
 
 Spec: https://github.com/anarculture/sindicato-baba/issues/4 (léela completa antes del ticket 01:
-`gh issue view 4 --repo anarculture/sindicato-baba`). Tickets en `.scratch/portero/issues/`.
+`gh issue view 4 --repo anarculture/sindicato-baba`). Tickets en `issues/portero/`.
 Este archivo se llama `BUILD-portero.md` porque `BUILD.md` en la raíz pertenece a otro build
 (plataforma compartida, issue #2) que corre en paralelo: no lo leas ni lo edites.
 
@@ -68,10 +68,10 @@ contradicción real entre specs. Decisiones de producto congeladas (no se reabre
 
 ## Tickets
 
-- [x] 01 · Check-in por código de respaldo, de punta a punta · Bloqueado por: — · → .scratch/portero/issues/01-checkin-por-codigo.md · evidencia: `OK ticketera.sql` · `OK portero: orden #10, 4 ingresadas de 8 aprobadas` · `OK ux.mjs` (10 casos) · deno `7 passed` · `OK flujo` · 401 · smoke 200 · /security-review sin hallazgos
-- [x] 02 · Escaneo con la cámara · Bloqueado por: 01 · → .scratch/portero/issues/02-camara.md · evidencia: `OK portero-camara.mjs` (1 checkin en 5 s; "Sin cámara" con permiso denegado) · `OK ux.mjs` · jsQR con 0 URLs
-- [x] 03 · Sin señal e imprimir · Bloqueado por: 01 · → .scratch/portero/issues/03-sin-senal.md · evidencia: `OK ux.mjs` (caso sin señal; rojo contra 619f62b) · print `rgb(255, 255, 255)` · `OK portero`
-- [x] 04 · Producción y prueba real · Bloqueado por: 02, 03 · → .scratch/portero/issues/04-produccion.md · evidencia: migración `20261027000000` en remoto · `PORTERO_CLAVE` 1 · clave 600 · prod `resumen` 200, clave mala 401 · `PRUEBAPORTERO1` valida → ya_usada misma hora · `portero.html` 200 (tras 301 al dominio propio) · `git grep` exit 1 · /security-review sin hallazgos
+- [x] 01 · Check-in por código de respaldo, de punta a punta · Bloqueado por: — · → issues/portero/01-checkin-por-codigo.md · evidencia: `OK ticketera.sql` · `OK portero: orden #10, 4 ingresadas de 8 aprobadas` · `OK ux.mjs` (10 casos) · deno `7 passed` · `OK flujo` · 401 · smoke 200 · /security-review sin hallazgos
+- [x] 02 · Escaneo con la cámara · Bloqueado por: 01 · → issues/portero/02-camara.md · evidencia: `OK portero-camara.mjs` (1 checkin en 5 s; "Sin cámara" con permiso denegado) · `OK ux.mjs` · jsQR con 0 URLs
+- [x] 03 · Sin señal e imprimir · Bloqueado por: 01 · → issues/portero/03-sin-senal.md · evidencia: `OK ux.mjs` (caso sin señal; rojo contra 619f62b) · print `rgb(255, 255, 255)` · `OK portero`
+- [x] 04 · Producción y prueba real · Bloqueado por: 02, 03 · → issues/portero/04-produccion.md · evidencia: migración `20261027000000` en remoto · `PORTERO_CLAVE` 1 · clave 600 · prod `resumen` 200, clave mala 401 · `PRUEBAPORTERO1` valida → ya_usada misma hora · `portero.html` 200 (tras 301 al dominio propio) · `git grep` exit 1 · /security-review sin hallazgos
 
 ## Loop por ticket (lazy-fable)
 

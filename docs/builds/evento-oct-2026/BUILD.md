@@ -8,7 +8,7 @@
 - Rama de trabajo: `pm-compartida` (worktree en `.claude/worktrees/pm-compartida`, creado a mano con git: la herramienta del harness no se permite desde un subagente con cwd fijo)
 
 Spec: https://github.com/anarculture/sindicato-baba/issues/2 (léela completa antes del ticket 01:
-`gh issue view 2 --repo anarculture/sindicato-baba`). Tickets en `.scratch/pm-compartida/issues/`.
+`gh issue view 2 --repo anarculture/sindicato-baba`). Tickets en `issues/pm-compartida/`.
 
 ## Setup (una vez)
 
@@ -56,10 +56,10 @@ congeladas (no las reabras):
 
 ## Tickets
 
-- [x] 01 · Edge Function `pm` con su tabla y contrato HTTP · Bloqueado por: — · → .scratch/pm-compartida/issues/01-edge-function-pm.md · evidencia: `OK pm: 8 casos del contrato y la carrera de guardados`, `supabase/functions/pm/index.ts:24` (401), smoke `401`
-- [x] 02 · El navegador sincroniza con `pm` · Bloqueado por: 01 · → .scratch/pm-compartida/issues/02-navegador-sincroniza.md · evidencia: `OK pm-navegador: 6 casos`, `index.html:6` (connect-src), `dump_dom=1`
-- [x] 03 · Producción y acceso de Claude · Bloqueado por: 01, 02 · → .scratch/pm-compartida/issues/03-produccion-y-claude.md · evidencia: `('20261026120000', '20261026120000')`, `secrets_PM_CLAVE=1`, `leer` prod `http=200` / mala `401`, `pages_pm_app_js=1`
-- [ ] 04 · vytas usa la plataforma · Bloqueado por: 03 · → .scratch/pm-compartida/issues/04-vytas.md · 4/5 AC: AC1 `200`, AC2 1 archivo, AC4 PASS, AC5 `0`; **AC3 FAIL** (v3 de recuperación con autor `claude`; ver ticket)
+- [x] 01 · Edge Function `pm` con su tabla y contrato HTTP · Bloqueado por: — · → issues/pm-compartida/01-edge-function-pm.md · evidencia: `OK pm: 8 casos del contrato y la carrera de guardados`, `supabase/functions/pm/index.ts:24` (401), smoke `401`
+- [x] 02 · El navegador sincroniza con `pm` · Bloqueado por: 01 · → issues/pm-compartida/02-navegador-sincroniza.md · evidencia: `OK pm-navegador: 6 casos`, `index.html:6` (connect-src), `dump_dom=1`
+- [x] 03 · Producción y acceso de Claude · Bloqueado por: 01, 02 · → issues/pm-compartida/03-produccion-y-claude.md · evidencia: `('20261026120000', '20261026120000')`, `secrets_PM_CLAVE=1`, `leer` prod `http=200` / mala `401`, `pages_pm_app_js=1`
+- [ ] 04 · vytas usa la plataforma · Bloqueado por: 03 · → issues/pm-compartida/04-vytas.md · 4/5 AC: AC1 `200`, AC2 1 archivo, AC4 PASS, AC5 `0`; **AC3 FAIL** (v3 de recuperación con autor `claude`; ver ticket)
 
 ## Gates
 

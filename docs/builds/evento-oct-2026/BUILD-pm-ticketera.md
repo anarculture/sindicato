@@ -9,7 +9,7 @@
 - Servicios: stack propio `pm-ticketera` (config.toml local con skip-worktree): API `http://127.0.0.1:58321`, DB 58322, studio 58323, contenedor `supabase_db_pm-ticketera`; `supabase functions serve` en background
 
 Spec: https://github.com/anarculture/sindicato-baba/issues/3 (léela completa antes del ticket 01:
-`gh issue view 3 --repo anarculture/sindicato-baba`). Tickets en `.scratch/pm-ticketera/issues/`.
+`gh issue view 3 --repo anarculture/sindicato-baba`). Tickets en `issues/pm-ticketera/`.
 Otros BUILD en este repo (`BUILD.md`, `BUILD-portero.md`, `BUILD-avisos.md`) ya terminaron: no
 los edites; sus tickets en `.scratch/pm-compartida/`, `.scratch/portero/` y `.scratch/avisos/`
 son solo referencia de estilo y de evidencia.
@@ -71,16 +71,16 @@ contradicción real entre specs. Decisiones de producto congeladas (no se reabre
 
 ## Tickets
 
-- [x] 01 · `leer` trae el bloque `ticketera` · Bloqueado por: — · → .scratch/pm-ticketera/issues/01-leer-trae-ticketera.md · evidencia: `OK pm-ticketera: 6 casos`, `supabase/functions/pm/index.ts:39,42`, `/security-review` sin hallazgos
-- [x] 02 · El modelo puro suma la ticketera · Bloqueado por: — · → .scratch/pm-ticketera/issues/02-modelo-suma-ticketera.md · evidencia: `OK pm-modelo`, `app.js:432,447,513,967`; AC 2 enmendado (el comando literal ya salía 1 en 02c6117 por orden de claves, nota en el ticket)
-- [x] 03 · Ventas muestra "Ticketera" y "Fuera de la ticketera" · Bloqueado por: 01, 02 · → .scratch/pm-ticketera/issues/03-ventas-muestra-ticketera.md · evidencia: `OK pm-navegador: 10 casos` (7 a 10 nuevos), `app.js:967,1277,1294`, `index.html:364,368`
-- [x] 04 · Producción · Bloqueado por: 03 · → .scratch/pm-ticketera/issues/04-produccion.md · evidencia: migración `20261027200000` con `remote`, `leer` 200 con `aprobadas {"ordenes":3,"entradas":5,...}` y clave mala 401, `/pm/` publicado con los textos nuevos, skill de vytas `1`, `git grep` de la clave exit 1, Mau "ok" al doble conteo
+- [x] 01 · `leer` trae el bloque `ticketera` · Bloqueado por: — · → issues/pm-ticketera/01-leer-trae-ticketera.md · evidencia: `OK pm-ticketera: 6 casos`, `supabase/functions/pm/index.ts:39,42`, `/security-review` sin hallazgos
+- [x] 02 · El modelo puro suma la ticketera · Bloqueado por: — · → issues/pm-ticketera/02-modelo-suma-ticketera.md · evidencia: `OK pm-modelo`, `app.js:432,447,513,967`; AC 2 enmendado (el comando literal ya salía 1 en 02c6117 por orden de claves, nota en el ticket)
+- [x] 03 · Ventas muestra "Ticketera" y "Fuera de la ticketera" · Bloqueado por: 01, 02 · → issues/pm-ticketera/03-ventas-muestra-ticketera.md · evidencia: `OK pm-navegador: 10 casos` (7 a 10 nuevos), `app.js:967,1277,1294`, `index.html:364,368`
+- [x] 04 · Producción · Bloqueado por: 03 · → issues/pm-ticketera/04-produccion.md · evidencia: migración `20261027200000` con `remote`, `leer` 200 con `aprobadas {"ordenes":3,"entradas":5,...}` y clave mala 401, `/pm/` publicado con los textos nuevos, skill de vytas `1`, `git grep` de la clave exit 1, Mau "ok" al doble conteo
 
 ## BLOQUEADO
 
 (vacío) El 04 estuvo bloqueado por el gate HITL (doble conteo y comandos de producción). Mau respondió "ok",
 el coordinador corrió `db push` y `functions deploy pm`, y el agente hizo el push (081e1a9..aee5dc6). Detalle en
-`.scratch/pm-ticketera/issues/04-produccion.md`.
+`issues/pm-ticketera/04-produccion.md`.
 
 ## Loop por ticket (lazy-fable)
 
@@ -96,7 +96,7 @@ el coordinador corrió `db push` y `functions deploy pm`, y el agente hizo el pu
    de Ventas ~l.955, bloque "plataforma compartida" ~l.1213-1310 con `leerRemoto`, `adoptar`,
    `olvidarClave`, foco ~l.1405), `index.html` (sección Ventas ~l.358-400, Caja real ~l.291-310),
    `supabase/tests/pm.mjs`, `pm-navegador.mjs`, `avisos.mjs` (cómo crear y resolver órdenes
-   desde un test), `DESIGN.md`, `.scratch/pm-compartida/issues/02-navegador-sincroniza.md`
+   desde un test), `DESIGN.md`, `issues/pm-compartida/02-navegador-sincroniza.md`
    (decisiones del sync que heredas).
 3. **Mapa de etapas** (escrito, corto): `Etapa N: <qué> → <artefacto> · check: <comando>`. Etapa
    sin check verificable → fusiónala con la siguiente. Si lo que aprendes invalida el mapa,

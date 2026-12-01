@@ -23,7 +23,7 @@ Specs: https://github.com/anarculture/sindicato-baba/issues/6 (puntos 1, 2 y 5; 
 pagar y el 4 exige claves de Mau y un pago real) y https://github.com/anarculture/sindicato-baba/issues/7
 (completo). Léelos antes del ticket 01: `gh issue view 6 --repo anarculture/sindicato-baba` y
 `gh issue view 7 …`. También `docs/research/autenticidad-comprobantes.md`. Tickets en
-`.scratch/cotejo/issues/`. Otro build corre en paralelo en este repo: `BUILD-pm-ticketera.md`
+`issues/cotejo/`. Otro build corre en paralelo en este repo: `BUILD-pm-ticketera.md`
 (issue #3, toca `supabase/functions/pm`, `app.js`, `index.html` de la raíz y una migración
 `resumen_ticketera`): no toques sus archivos; si necesitas algo suyo, `git merge ticketera`
 cuando esté ahí. `BUILD.md`, `BUILD-portero.md` y `BUILD-avisos.md` ya terminaron: solo referencia.
@@ -85,10 +85,10 @@ contradicción real entre specs. Decisiones de producto congeladas (no se reabre
 
 ## Tickets
 
-- [x] 01 · Unicidad por sufijo de la referencia · Bloqueado por: — · → .scratch/cotejo/issues/01-unicidad-por-sufijo.md
-- [x] 02 · Datos del pagador · Bloqueado por: 01 · → .scratch/cotejo/issues/02-datos-del-pagador.md
-- [x] 03 · El OCR precarga la referencia al subir la captura (y lee la hora) · Bloqueado por: 02 · → .scratch/cotejo/issues/03-ocr-precarga-referencia.md
-- [x] 04 · Producción (pendientes: compra de prueba y confirmación de Mau) · Bloqueado por: 03 · → .scratch/cotejo/issues/04-produccion.md
+- [x] 01 · Unicidad por sufijo de la referencia · Bloqueado por: — · → issues/cotejo/01-unicidad-por-sufijo.md
+- [x] 02 · Datos del pagador · Bloqueado por: 01 · → issues/cotejo/02-datos-del-pagador.md
+- [x] 03 · El OCR precarga la referencia al subir la captura (y lee la hora) · Bloqueado por: 02 · → issues/cotejo/03-ocr-precarga-referencia.md
+- [x] 04 · Producción (pendientes: compra de prueba y confirmación de Mau) · Bloqueado por: 03 · → issues/cotejo/04-produccion.md
 
 ## BLOQUEADO
 
