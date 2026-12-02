@@ -31,7 +31,7 @@ avisos = os.environ.get("AVISOS_URL") or env.get("AVISOS_URL")
 if not url and avisos:
     url = avisos.rsplit("/", 1)[0] + "/pm"
 ruta = opcion("--estado") or os.path.expanduser("~/.hermes/workspace/monitor-compras.json")
-PANEL = "https://postropicalia.com/sindicato-baba/admin.html"
+PANEL = "https://postropicalia.com/sindicato/admin.html"
 CADA = 30 * 60
 METODO = {"pago_movil": "pago móvil", "zelle": "Zelle", "binance": "Binance"}
 ahora = time.time()

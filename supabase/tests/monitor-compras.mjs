@@ -63,7 +63,7 @@ try {
   const ubii = await crear("pago_movil_ubii", 2);
   let out = monitor();
   assert.match(out, /1 orden nueva en revisión/, out);
-  assert.ok(out.includes("https://postropicalia.com/sindicato-baba/admin.html"), `sin enlace al panel: ${out}`);
+  assert.ok(out.includes("https://postropicalia.com/sindicato/admin.html"), `sin enlace al panel: ${out}`);
   assert.equal(monitor(), "", "repitió el aviso sin cambios");
 
   // 4. Recordatorio: con el último aviso hace más de 30 min y la orden todavía en revisión.

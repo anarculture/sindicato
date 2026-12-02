@@ -1,7 +1,7 @@
 // Única fuente del texto que vytas manda por WhatsApp con cada entrada (issue #5).
 // Repite a mano los datos de FIESTA de ticketera/comun.js; texto.test.ts solo compara el mapa (con
 // --allow-read). Las dudas se responden en el mismo chat.
-export const BASE = "https://postropicalia.com/sindicato-baba/";
+export const BASE = "https://postropicalia.com/sindicato/";
 export const MAPA = "https://www.google.com/maps/search/?api=1&query=Studio+74+Chaca%C3%ADto+Caracas";
 
 export type Pendiente = { token: string; orden_token: string; numero: number; posicion: number; total: number };

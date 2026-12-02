@@ -8,8 +8,8 @@ Deno.test("posición 1: entrada, enlace de la orden, mapa e invitación a respon
   const t = textoAviso(p).split("\n");
   assertEquals(t.length, 5);
   assert(t[0].includes("tu entrada 1 de 3 para Sindicato · La Peste"));
-  assertEquals(t[1], "https://postropicalia.com/sindicato-baba/entrada.html?e=e-tok");
-  assertEquals(t[2], "Tu orden #12 completa: https://postropicalia.com/sindicato-baba/orden.html?t=o-tok");
+  assertEquals(t[1], "https://postropicalia.com/sindicato/entrada.html?e=e-tok");
+  assertEquals(t[2], "Tu orden #12 completa: https://postropicalia.com/sindicato/orden.html?t=o-tok");
   assertEquals(t[3], "Cómo llegar a Studio 74: https://www.google.com/maps/search/?api=1&query=Studio+74+Chaca%C3%ADto+Caracas");
   assertEquals(t[4], "Haz captura del QR ahora; en la puerta sube el brillo y muéstralo. ¿Problemas? Responde a este mensaje.");
 });
