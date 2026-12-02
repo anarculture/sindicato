@@ -5,7 +5,7 @@ const API = LOCAL ? "http://127.0.0.1:54321" : "https://votzavrtnkpbapbkghpl.sup
 const KEY = LOCAL ? "sb_publishable_ACJWlzQHlZjBrEguHvfOxg_3BJgxAaH" : "sb_publishable_MYGwjU77DaJaDKOR15MD_g_6Jx_8jHv";
 
 // Datos de la fiesta y contacto humano (WhatsApp del organizador). Un solo lugar para las tres páginas.
-const FIESTA = { nombre: "Sindicato", dj: "La Peste", fecha: "jueves 10 de diciembre", hora: "21:00", lugar: "Studio 74", mapa: "https://maps.app.goo.gl/D9tyCVLa8ppZVfDE6" };
+const FIESTA = { nombre: "Sindicato", dj: "La Peste", fecha: "jueves 10 de diciembre", hora: "21:00", lugar: "Studio 74", mapa: "https://www.google.com/maps/search/?api=1&query=Studio+74+Chaca%C3%ADto+Caracas" };
 const CONTACTO_WA = "584145287337";
 const waContacto = (texto) => `https://wa.me/${CONTACTO_WA}?text=${encodeURIComponent(texto)}`;
 
@@ -89,7 +89,7 @@ function boleto(e, token, extra = e.whatsapp_mascara ? `<p class="muted">Para el
   return `
     <article class="boleto">
       <div class="boleto-banner">
-        <img src="banner-fotocopia.jpg" srcset="banner-fotocopia.jpg 1080w, banner-fotocopia@2x.jpg 2160w" sizes="(min-width: 34rem) 34rem, 100vw" alt="DJ BABATR en letras cromadas sobre cables y fachada de Caracas en fotocopia" width="1080" height="480">
+        <img src="banner-la-peste.jpg" alt="LA PESTE en letras de burbuja azules sobre fondo naranja; el dúo con lentes de sol y el lineup al lado" width="1080" height="810">
         <span class="cinta">Entrada general</span>
       </div>
       <h1>${FIESTA.nombre}</h1>

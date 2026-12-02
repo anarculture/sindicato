@@ -2,7 +2,7 @@
 // Repite a mano los datos de FIESTA de ticketera/comun.js; texto.test.ts solo compara el mapa (con
 // --allow-read). Las dudas se responden en el mismo chat.
 export const BASE = "https://postropicalia.com/sindicato-baba/";
-export const MAPA = "https://maps.app.goo.gl/D9tyCVLa8ppZVfDE6";
+export const MAPA = "https://www.google.com/maps/search/?api=1&query=Studio+74+Chaca%C3%ADto+Caracas";
 
 export type Pendiente = { token: string; orden_token: string; numero: number; posicion: number; total: number };
 
