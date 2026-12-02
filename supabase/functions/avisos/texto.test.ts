@@ -7,10 +7,10 @@ const p = { token: "e-tok", orden_token: "o-tok", numero: 12, posicion: 1, total
 Deno.test("posición 1: entrada, enlace de la orden, mapa e invitación a responder", () => {
   const t = textoAviso(p).split("\n");
   assertEquals(t.length, 5);
-  assert(t[0].includes("tu entrada 1 de 3 para Sindicato Baba"));
+  assert(t[0].includes("tu entrada 1 de 3 para Sindicato · La Peste"));
   assertEquals(t[1], "https://postropicalia.com/sindicato-baba/entrada.html?e=e-tok");
   assertEquals(t[2], "Tu orden #12 completa: https://postropicalia.com/sindicato-baba/orden.html?t=o-tok");
-  assertEquals(t[3], "Cómo llegar a CC Chacaíto: https://maps.app.goo.gl/D9tyCVLa8ppZVfDE6");
+  assertEquals(t[3], "Cómo llegar a Studio 74: https://maps.app.goo.gl/D9tyCVLa8ppZVfDE6");
   assertEquals(t[4], "Haz captura del QR ahora; en la puerta sube el brillo y muéstralo. ¿Problemas? Responde a este mensaje.");
 });
 

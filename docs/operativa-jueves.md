@@ -57,7 +57,7 @@ escriben en producción los corre Mau con `!` en Claude Code (el hook se los nie
   y la cola se sube sola al volver la red; "Ver lista" muestra e imprime la lista de respaldo.
 - **Venta en mano o en puerta**: copiar `supabase/manual/plantilla-venta-manual.sql`, poner nombre,
   método, referencia, monto y los WhatsApp (uno por entrada, `null` si no quiere aviso) y correrla:
-  `!supabase db query --linked --project-ref ptbzdepejxxlavqfyepw -f <archivo>`. Imprime los tokens
+  `!supabase db query --linked --project-ref votzavrtnkpbapbkghpl -f <archivo>`. Imprime los tokens
   y vytas avisa a cada número. La venta queda contada en la ticketera (no en el registro manual de la PM).
 - **Reenviar un aviso**: en el panel, en la entrada, "Reenviar" con el número corregido.
 - **Cuántas llevamos**: preguntarle a vytas, o abrir `/pm/` → Ventas (columna Ticketera + fuera de la
@@ -66,14 +66,14 @@ escriben en producción los corre Mau con `!` en Claude Code (el hook se los nie
 ## Si algo falla
 
 - **La IA aprueba lo que no debe, o se quiere revisar todo a mano**: apagar la aprobación automática.
-  `!supabase db query --linked --project-ref ptbzdepejxxlavqfyepw "update config set auto_aprobar = false"`.
+  `!supabase db query --linked --project-ref votzavrtnkpbapbkghpl "update config set auto_aprobar = false"`.
   Todo pasa a "Por revisar"; volver con `= true`.
 - **Avisos que no llegan**: revisar en el panel qué entradas siguen sin aviso (función `avisos`,
   `accion: pendientes`, clave PM). Interruptor técnico (revisar, reiniciar, pausar o reanudar los
   avisos de vytas): pídeselo a Claude (detalle en la copia privada del manual).
 - **Se cayó la tasa (pago móvil bloqueado)**: la página sigue vendiendo en Zelle y Binance. Para
   destrabar pago móvil, poner la tasa a mano con el valor del BCV del día:
-  `!supabase db query --linked --project-ref ptbzdepejxxlavqfyepw "update config set tasa_eur = <euros en Bs>,
+  `!supabase db query --linked --project-ref votzavrtnkpbapbkghpl "update config set tasa_eur = <euros en Bs>,
   tasa_eur_fecha = current_date, tasa_consultada_en = now()"`.
 - **La lectura de la captura no funciona** ("No pudimos leer la captura"): el comprador escribe la
   referencia a mano; la compra sigue igual. Pasa también si en una hora hubo más de 200 lecturas.

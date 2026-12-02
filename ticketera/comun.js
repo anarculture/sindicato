@@ -1,11 +1,11 @@
 // Cliente mínimo de Supabase con fetch: RPC, Storage y Edge Functions. Sin supabase-js.
 const LOCAL = ["localhost", "127.0.0.1"].includes(location.hostname);
-// Producción: proyecto Supabase ref `ptbzdepejxxlavqfyepw`. La publishable key es pública por diseño.
-const API = LOCAL ? "http://127.0.0.1:54321" : "https://ptbzdepejxxlavqfyepw.supabase.co";
-const KEY = LOCAL ? "sb_publishable_ACJWlzQHlZjBrEguHvfOxg_3BJgxAaH" : "sb_publishable_iN1zfxf9SYEg42123alZHQ_4c3UYh_D";
+// Producción: proyecto Supabase ref `votzavrtnkpbapbkghpl`. La publishable key es pública por diseño.
+const API = LOCAL ? "http://127.0.0.1:54321" : "https://votzavrtnkpbapbkghpl.supabase.co";
+const KEY = LOCAL ? "sb_publishable_ACJWlzQHlZjBrEguHvfOxg_3BJgxAaH" : "sb_publishable_MYGwjU77DaJaDKOR15MD_g_6Jx_8jHv";
 
 // Datos de la fiesta y contacto humano (WhatsApp del organizador). Un solo lugar para las tres páginas.
-const FIESTA = { nombre: "Sindicato Baba", dj: "DJ BABATR", fecha: "jueves 29 de octubre", hora: "21:00", lugar: "CC Chacaíto", mapa: "https://maps.app.goo.gl/D9tyCVLa8ppZVfDE6" };
+const FIESTA = { nombre: "Sindicato", dj: "La Peste", fecha: "jueves 10 de diciembre", hora: "21:00", lugar: "Studio 74", mapa: "https://maps.app.goo.gl/D9tyCVLa8ppZVfDE6" };
 const CONTACTO_WA = "584145287337";
 const waContacto = (texto) => `https://wa.me/${CONTACTO_WA}?text=${encodeURIComponent(texto)}`;
 

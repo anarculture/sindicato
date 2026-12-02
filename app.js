@@ -616,8 +616,8 @@
     // Plataforma compartida (spec #2): mismo patrón LOCAL/API/KEY que ticketera/comun.js.
     // La publishable key es pública por diseño; lo que protege el estado es la clave.
     const LOCAL = ['localhost', '127.0.0.1'].includes(win.location.hostname);
-    const PM_URL = (LOCAL ? 'http://127.0.0.1:54321' : 'https://ptbzdepejxxlavqfyepw.supabase.co') + '/functions/v1/pm';
-    const PM_KEY = LOCAL ? 'sb_publishable_ACJWlzQHlZjBrEguHvfOxg_3BJgxAaH' : 'sb_publishable_iN1zfxf9SYEg42123alZHQ_4c3UYh_D';
+    const PM_URL = (LOCAL ? 'http://127.0.0.1:54321' : 'https://votzavrtnkpbapbkghpl.supabase.co') + '/functions/v1/pm';
+    const PM_KEY = LOCAL ? 'sb_publishable_ACJWlzQHlZjBrEguHvfOxg_3BJgxAaH' : 'sb_publishable_MYGwjU77DaJaDKOR15MD_g_6Jx_8jHv';
     let clave = null;
     try { clave = storage && storage.getItem(M.CLAVE_KEY); } catch (e) { clave = null; }
     let base = null; // versión remota sobre la que trabaja esta pestaña; null = aún no leída

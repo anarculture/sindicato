@@ -426,7 +426,7 @@ await caso("orden en revisión: espera neutra con contacto, guardar enlace", asy
   a.ok((await page.getAttribute("a.btn", "href")).startsWith("https://wa.me/584141234567?text="), "guardar enlace no va al propio WhatsApp");
   a.ok((await page.getAttribute("a.btn", "href")).includes(encodeURIComponent(`orden.html?t=${TOKENS[0]}`)), "el enlace no viaja en el mensaje");
   a.equal(await page.getAttribute("button[data-copiar]", "data-copiar"), `${URLBASE}/orden.html?t=${TOKENS[0]}`);
-  a.ok((await page.textContent("main")).includes("CC Chacaíto"), "sin lugar");
+  a.ok((await page.textContent("main")).includes("Studio 74"), "sin lugar");
   await foto(page, "04-orden-en-revision");
   await ctx.close();
 });
@@ -504,7 +504,7 @@ await caso("entrada individual: QR, posición, sin datos personales; inexistente
   await page.goto(`${URLBASE}/entrada.html?e=${TOKENS[1]}`);
   await page.waitForSelector(".qr svg");
   const txt = await page.textContent("main");
-  a.ok(txt.includes("Entrada 2 de 3") && txt.includes("CC Chacaíto") && !txt.includes("Ana"));
+  a.ok(txt.includes("Entrada 2 de 3") && txt.includes("Studio 74") && !txt.includes("Ana"));
   a.ok(txt.includes("···2233"), "entrada sin el WhatsApp enmascarado");
   await foto(page, "09-entrada");
   await ctx.close();
@@ -535,7 +535,7 @@ await caso("admin: cola, título con pendientes, filtro, rechazo con motivo, Wha
   await page.fill("#clave", "clave-buena-de-prueba");
   await page.click("#login button");
   await page.waitForSelector("#cola .card");
-  a.equal(await page.title(), "(1) Conciliar · Sindicato Baba");
+  a.equal(await page.title(), "(1) Conciliar · Sindicato");
   a.ok((await page.textContent("#hechas")).includes("Rechazada") && (await page.textContent("#hechas")).includes("El monto no coincide"), "estado crudo o sin motivo");
   a.equal(await page.locator("#hechas a.btn").count(), 2, "sin WhatsApp en resueltas");
   await foto(page, "10-admin-cola");

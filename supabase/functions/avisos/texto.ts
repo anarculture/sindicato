@@ -8,10 +8,10 @@ export type Pendiente = { token: string; orden_token: string; numero: number; po
 
 export function textoAviso(p: Pendiente): string {
   return [
-    `Hola, aquí está tu entrada ${p.posicion} de ${p.total} para Sindicato Baba · DJ BABATR · jueves 29 de octubre · 21:00 · CC Chacaíto.`,
+    `Hola, aquí está tu entrada ${p.posicion} de ${p.total} para Sindicato · La Peste · jueves 10 de diciembre · 21:00 · Studio 74.`,
     `${BASE}entrada.html?e=${p.token}`,
     ...(p.posicion === 1 ? [`Tu orden #${p.numero} completa: ${BASE}orden.html?t=${p.orden_token}`] : []),
-    `Cómo llegar a CC Chacaíto: ${MAPA}`,
+    `Cómo llegar a Studio 74: ${MAPA}`,
     `Haz captura del QR ahora; en la puerta sube el brillo y muéstralo. ¿Problemas? Responde a este mensaje.`,
   ].join("\n");
 }

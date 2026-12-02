@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>Conciliar · Sindicato Baba</title>
+<title>Conciliar · Sindicato</title>
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="t.css">
 <script src="comun.js" defer></script>
@@ -93,7 +93,7 @@ addEventListener("DOMContentLoaded", () => {
     const aprobadas = ordenes.filter((o) => o.estado === "aprobada");
     const nPend = ordenes.filter((o) => o.estado === "en_revision").length;
     $("resumen").textContent = `${nPend} por revisar · ${aprobadas.reduce((s, o) => s + o.cantidad, 0)} entradas aprobadas · ${usd(aprobadas.reduce((s, o) => s + o.monto_usd_cents, 0))}`;
-    document.title = `${nPend ? `(${nPend}) ` : ""}Conciliar · Sindicato Baba`;
+    document.title = `${nPend ? `(${nPend}) ` : ""}Conciliar · Sindicato`;
     $("cola").innerHTML = pend.map(tarjeta).join("") || `<p class="muted">${q ? "Nada coincide." : "Nada pendiente."}</p>`;
     $("hechas").innerHTML = hechas.map(tarjeta).join("") || `<p class="muted">${q ? "Nada coincide." : "Aún nada."}</p>`;
   }

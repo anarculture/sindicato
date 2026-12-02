@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Entradas · Sindicato Baba · jueves 29 de octubre</title>
+<title>Entradas · Sindicato · jueves 10 de diciembre</title>
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="t.css">
 <script src="comun.js" defer></script>
@@ -11,8 +11,8 @@
 <body>
 <main>
   <img class="banner" src="banner-fotocopia.jpg" srcset="banner-fotocopia.jpg 1080w, banner-fotocopia@2x.jpg 2160w" sizes="(min-width: 34rem) 34rem, 100vw" alt="DJ BABATR en letras cromadas sobre cables y fachada de Caracas en fotocopia" width="1080" height="480">
-  <h1>Sindicato Baba</h1>
-  <p class="sub"><strong>DJ BABATR · jueves 29 de octubre · 21:00 · CC Chacaíto</strong></p>
+  <h1>Sindicato</h1>
+  <p class="sub"><strong>La Peste · jueves 10 de diciembre · 21:00 · Studio 74</strong></p>
   <p class="muted">Preventa <span id="precio">$10</span> por entrada</p>
   <p id="mi-orden" hidden><a class="btn sec" id="mi-orden-link" href="#">Ver mi orden</a></p>
 
@@ -111,7 +111,7 @@ addEventListener("DOMContentLoaded", async () => {
   const DATOS = { banco: "Banco", telefono: "Teléfono", cedula: "Cédula", id: "Binance Pay ID", correo: "Correo Zelle", titular: "Titular" };
   const tipo = (m) => (m.startsWith("pago_movil") ? "pago_movil" : m);
 
-  $("wa-dudas").href = waContacto("Hola, tengo una duda sobre las entradas de Sindicato Baba.");
+  $("wa-dudas").href = waContacto("Hola, tengo una duda sobre las entradas de Sindicato.");
   const ultima = leer("ticketera-orden");
   if (ultima?.token) {
     $("mi-orden-link").href = `orden.html?t=${ultima.token}`;
