@@ -516,6 +516,28 @@ await caso("entrada individual: QR, posición, sin datos personales; inexistente
   await nf.close();
 });
 
+await caso("boleto: desde ZULIA_DESDE solo Cerveza Zulia; la orden anterior conserva los tres logos", async () => {
+  for (const pag of ["entrada.html?e", "orden.html?t"]) for (const salto of [-1, 0]) {
+    const ctx = await pagina({});
+    const page = await ctx.newPage();
+    await page.goto(`${URLBASE}/index.html`);
+    const numero = (await page.evaluate("ZULIA_DESDE")) + salto;
+    a.ok(Number.isInteger(numero), "ZULIA_DESDE sin número de orden");
+    await ctx.close();
+    const c2 = await pagina({
+      ver_entrada: { numero, total: 1, posicion: 1, whatsapp_mascara: "2233" },
+      ver_orden: { ...ORDEN, numero, cantidad: 1, estado: "aprobada", entradas: [{ token: TOKENS[0] }] },
+    });
+    const p = await c2.newPage();
+    await p.goto(`${URLBASE}/${pag}=${TOKENS[0]}`);
+    await p.waitForSelector(".qr svg");
+    const logos = await p.locator(".boleto img[src^=logo-]").evaluateAll((l) => l.map((i) => i.getAttribute("src")));
+    a.deepEqual(logos, salto < 0 ? ["logo-zulia.png", "logo-malportada.png", "logo-bandera.png"] : ["logo-zulia.png"]);
+    await foto(p, `zulia-${pag.split(".")[0]}-${salto < 0 ? "antes" : "desde"}`);
+    await c2.close();
+  }
+});
+
 // ---------- admin ----------
 await caso("admin: cola, título con pendientes, filtro, rechazo con motivo, WhatsApp al aprobar", async () => {
   const resueltas = [];

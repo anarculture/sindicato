@@ -146,3 +146,12 @@ input[aria-invalid="true"] { border-color: var(--rojo); }
 .apoyo { text-align: center; color: #56615a; font: var(--label); letter-spacing: 0.02em; margin: 0 0 var(--s2); }
 .patrocinio { display: flex; align-items: center; justify-content: space-evenly; gap: var(--s3); }
 .patrocinio img { display: block; }
+/* Boleto de Cerveza Zulia: el azul de la marca pinta también la página, porque las muescas imitan el fondo. */
+body:has(.boleto.zulia), .zulia .cinta, .zulia .pie, .zulia .corte::before, .zulia .corte::after { background: #06205c; }
+.zulia .cinta, .zulia .pie { color: #fff; }
+.zulia .sub, .zulia .quien { color: #06205c; }
+.marca { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 0 6px; }
+.marca p { margin: 0; }
+.marca .de { color: #56615a; font-size: 14px; }
+.marca .quien { font: var(--display); font-size: 30px; text-transform: uppercase; }
+.boleto .pie { margin: 22px 0 -8px; padding: 14px 8px; border-radius: 14px; text-align: center; font: 600 14px/1.2 Oswald, Impact, "Arial Narrow", sans-serif; letter-spacing: 0.08em; text-transform: uppercase; }
