@@ -57,8 +57,8 @@ escriben en producción los corre Mau con `!` en Claude Code (el hook se los nie
     terminan en los mismos 6 dígitos (raro, cerca de 0,5 % con 100 órdenes). El comprador escribe por
     WhatsApp; Mau registra la venta a mano (abajo).
   - "Escribe al menos los últimos 6 caracteres" con una referencia corta real (Provincial imprime
-    `000007647`): el formulario aún descuenta los ceros iniciales (issue #13, pendiente). El comprador
-    no puede comprar solo; Mau registra la venta a mano (abajo).
+    `000007647`): resuelto el 10/12 (issue #13); los ceros iniciales ya cuentan. Si alguien sigue
+    bloqueado, que recargue la página; si no, Mau registra la venta a mano (abajo).
 - **Boletos de distinto color**: es normal. Las órdenes 1 a 12 llevan los tres logos; desde la 13
   rotan Zulia (azul), Malportada (rojo) y Bandera (negro). Decide el QR, nunca el color.
 - **Entrada en puerta**: el portero escanea. Verde entra; amarillo ya entró (muestra la hora); rojo no
