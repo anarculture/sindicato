@@ -17,6 +17,13 @@ Deno.test("todo cuadra: coincide", () => {
   assertEquals(dictaminar(orden, ok, destino).dictamen, "coincide");
 });
 
+Deno.test("BDV atribuye al pagador la cédula del receptor (issue #13): no es duda", () => {
+  // Comprobante PagomóvilBDV real (orden 2 de La Peste): "Identificación" es la cédula del beneficiario
+  // y "Banco" el banco destino; el modelo los lee como senderId/senderBank.
+  const bdv = { ...ok, senderId: "12345678", senderBank: "BANCO NACIONAL DE CREDITO", senderPhone: "0102****6949" };
+  assertEquals(dictaminar(orden, bdv, destino).dictamen, "coincide");
+});
+
 Deno.test("monto menor: no_coincide", () => {
   assertEquals(dictaminar(orden, { ...ok, amount: "8862.27" }, destino).dictamen, "no_coincide");
 });
@@ -71,6 +78,16 @@ Deno.test("orden de noche en Venezuela (ya es mañana en UTC): la fecha local de
   assertEquals(dictaminar(noche, { ...ok, transactionDate: "2026-10-24" }, destino).dictamen, "dudoso");
 });
 
+Deno.test("comprobante sin fecha impresa (BNC→BNC, Binance): no es duda (issue #13)", () => {
+  assertEquals(dictaminar(orden, { ...ok, transactionDate: "" }, destino).dictamen, "coincide");
+  // Binance Pay (orden 8 de La Peste): sin fecha, monto en USDT y destino por Pay ID.
+  const b = { ...orden, metodo: "binance", monto_bs: null, pagador: { id: "HectorH" } };
+  const xb: Ocr = { ...ok, documentType: "binance", amount: "20", transactionDate: "", recipientPhone: "", recipientId: "1049969286", senderId: "HectorH" };
+  assertEquals(dictaminar(b, xb, { id: "1049969286" }).dictamen, "coincide");
+  // Las demás defensas siguen: sin fecha y monto menor es no_coincide.
+  assertEquals(dictaminar(orden, { ...ok, transactionDate: "", amount: "8862.27" }, destino).dictamen, "no_coincide");
+});
+
 Deno.test("captura anterior a la orden: dudoso; un día después: coincide; dos días después: dudoso", () => {
   assertEquals(dictaminar(orden, { ...ok, transactionDate: "2026-10-24" }, destino).dictamen, "dudoso");
   assertEquals(dictaminar(orden, { ...ok, transactionDate: "2026-10-26" }, destino).dictamen, "coincide");
@@ -107,8 +124,9 @@ Deno.test("sin lectura del emisor (o enmascarada): sin duda del pagador", () => 
 Deno.test("pagador: RIF con dígito verificador cuenta como la cédula; un dato bien y otro mal no es duda", () => {
   assertEquals(dictaminar(orden, { ...ok, senderId: "V-09876543-2" }, destino).dictamen, "coincide");
   // Otra persona con una cédula de 8 dígitos que empieza igual que la declarada de 7 no coincide.
-  const siete = { ...orden, pagador: { ...orden.pagador, cedula: "V1234567" } };
-  assertEquals(dictaminar(siete, { ...ok, senderId: "V-12.345.678" }, destino).motivo.includes("el pagador leído"), true);
+  // La cédula leída no puede ser la del destino: esa ya no cuenta como del pagador (issue #13).
+  const siete = { ...orden, pagador: { ...orden.pagador, cedula: "V2234567" } };
+  assertEquals(dictaminar(siete, { ...ok, senderId: "V-22.345.678" }, destino).motivo.includes("el pagador leído"), true);
   // Regla del cotejo: duda solo si nada de lo comparable coincide (teléfono bien, cédula mal → sin duda).
   assertEquals(dictaminar(orden, { ...ok, senderPhone: "04147654321", senderId: "V-1.111.111" }, destino).dictamen, "coincide");
   const b = { ...orden, metodo: "binance", monto_bs: null, pagador: { id: "BetoDJ" } };

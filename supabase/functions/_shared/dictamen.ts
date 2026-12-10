@@ -64,8 +64,8 @@ export function dictaminar(o: Orden, x: Ocr, destino: Destino): Dictamen {
   else if (!(a.endsWith(b) || (b.endsWith(a) && a.length >= 6))) malos.push(`referencia ${x.reference} distinta a ${o.referencia}`);
 
   // Ventana: del día de la orden a 1 día después (rec. 4). Una captura anterior puede ser un pago real reciclado.
-  if (!x.transactionDate) dudas.push("no se lee la fecha");
-  else {
+  // BNC→BNC y Binance Pay no imprimen fecha (issue #13): su ausencia no es duda; las demás defensas quedan.
+  if (x.transactionDate) {
     // El comprobante trae la fecha local de Venezuela (UTC-4, sin horario de verano); creada_en viene en UTC.
     const diaOrden = new Date(Date.parse(o.creada_en) - 4 * 3600e3).toISOString().slice(0, 10);
     const dias = (Date.parse(x.transactionDate) - Date.parse(diaOrden)) / 864e5;
@@ -91,17 +91,20 @@ export function dictaminar(o: Orden, x: Ocr, destino: Destino): Dictamen {
   // ser un error al declarar, no otro pagador, y Mau lo ve igual en el panel.
   const p = o.pagador ?? {};
   const oculto = (s: string) => /[*•…]/.test(s ?? "");
+  // BDV imprime datos del receptor sin decir de quién son (issue #13): una lectura "del pagador"
+  // que identifica nuestra cuenta no describe al pagador y no se coteja.
+  const nuestro = (s: string) => [last10(s), digits(s), plain(s)].some((v) => v.length >= 5 && nuestros.includes(v));
   const palabras = (s: string) => plain(s).split(/\s+/).filter((w) => w.length >= 3);
   const cotejos: boolean[] = [];
   const tel = [last10(x.senderPhone), last10(p.telefono ?? "")];
-  if (!oculto(x.senderPhone) && tel[0].length === 10 && tel[1].length === 10) cotejos.push(tel[0] === tel[1]);
+  if (!oculto(x.senderPhone) && !nuestro(x.senderPhone) && tel[0].length === 10 && tel[1].length === 10) cotejos.push(tel[0] === tel[1]);
   // Cédula contra cédula o RIF. El RIF de una persona son 9 dígitos: la cédula con ceros a la izquierda
   // hasta 8 y un verificador (V-09876543-2). Solo una lectura de 9 dígitos se trata como RIF.
   const leidaCed = digits(x.senderId);
   const ced = [leidaCed.length === 9 ? leidaCed.slice(0, 8) : leidaCed, digits(p.cedula ?? "")].map((s) => s.replace(/^0+/, ""));
-  if (!oculto(x.senderId) && ced[0].length >= 5 && ced[1].length >= 5) cotejos.push(ced[0] === ced[1]);
+  if (!oculto(x.senderId) && !nuestro(x.senderId) && ced[0].length >= 5 && ced[1].length >= 5) cotejos.push(ced[0] === ced[1]);
   const id = [plain(x.senderId), plain(p.id ?? "")];
-  if (!oculto(x.senderId) && id[0] && id[1]) cotejos.push(id[0] === id[1]);
+  if (!oculto(x.senderId) && !nuestro(x.senderId) && id[0] && id[1]) cotejos.push(id[0] === id[1]);
   // Titular: palabras completas de 3 o más letras ("Ana" no coincide con "Mariana"; "J" no cuenta).
   const [declarado, leido] = [palabras(p.titular ?? ""), palabras(x.senderName)];
   if (!oculto(x.senderName) && declarado.length && leido.length) cotejos.push(declarado.some((w) => leido.includes(w)));
