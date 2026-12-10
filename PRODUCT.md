@@ -70,7 +70,7 @@ jueves 10 de diciembre de 2026, 21:00, Studio 74 (Chacaíto). La anterior: DJ BA
 
 - Nombre del colectivo: **Sindicato** (la fecha de octubre fue "Sindicato Baba"). Handle: `@SINDICATO.CLUB` en
   octubre; el flyer de La Peste dice `@SINDICATO.OCIOSO`.
-- Flyer de La Peste: `docs/flyers/la-peste.png`; su recorte 4:3 es `ticketera/banner-la-peste.jpg`.
+- Flyer de La Peste: `docs/flyers/la-peste.png`; la versión que sirve la ticketera es `ticketera/flyer-la-peste.jpg`.
 - Identidad visual fuente del sistema: el flyer de octubre (ya no está en el repo): fotocopia en blanco y negro de cables
   y fachada caraqueña, letras cromadas, un solo acento verde neón en el handle. Logos aliados en
   `elements/` (Cerveza Zulia, Bandera, Mal Portada).
@@ -78,7 +78,8 @@ jueves 10 de diciembre de 2026, 21:00, Studio 74 (Chacaíto). La anterior: DJ BA
   cada orden lleva una sola marca según su número: Zulia, Malportada, Bandera. Las anteriores conservan los
   tres logos. Rota por orden, no por entrada. El reparto es aproximado: las órdenes rechazadas también gastan
   número, así que no se le promete a cada marca un tercio exacto.
-- La base visual fue elegida por Mau el 26-oct-2026: "Fotocopia en el poste" (ver `DESIGN.md`).
+- Base visual (ver `DESIGN.md`): estética de iOS en las páginas del comprador, aprobada por Mau el 9-dic-2026;
+  "Fotocopia en el poste" (26-oct-2026) en admin y portero.
 
 ## Accessibility
 

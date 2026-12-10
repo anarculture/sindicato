@@ -1,0 +1,197 @@
+/* Páginas del comprador (index, orden, entrada): estética de iOS, ver DESIGN.md raíz. admin y portero siguen en t.css. */
+:root {
+  /* De la fiesta: cambian con cada flyer, junto con FIESTA en comun.js. */
+  --flyer-fondo: url(fondo-la-peste.jpg); --flyer-base: #6b2410; --flyer-oscuro: #2a0e08;
+
+  --fondo: #f2f2f7; --grupo: #fff; --texto: #000; --suave: #62626a; --linea: #c6c6c8; --relleno: #e6e6eb;
+  --azul: #0071e3; --enlace: #0066cc; --verde: #1a7f37; --naranja: #a85800; --rojo: #d0021b;
+  --resorte: linear(0, .009, .035 2.1%, .141 4.4%, .723 12.9%, .938 16.7%, 1.017 19.4%, 1.067, 1.099 24.3%, 1.108 26%, 1.1 30%, 1.019 43%, .995 52%, 1);
+  color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --fondo: #000; --grupo: #1c1c1e; --texto: #fff; --suave: #a1a1a8; --linea: #38383a; --relleno: #2c2c2e; --enlace: #4aa8ff; --verde: #30d158; --naranja: #ff9f0a; --rojo: #ff6961; }
+}
+*, *::before, *::after { box-sizing: border-box; min-width: 0; }
+html { -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent; }
+html:has(dialog[open]) { overflow: hidden; }
+/* Tamaños en rem: el texto crece con el ajuste del teléfono. */
+body { margin: 0; background: var(--fondo); color: var(--texto); font: 400 1.0625rem/1.3 -apple-system, BlinkMacSystemFont, "SF Pro Text", Inter, system-ui, sans-serif; letter-spacing: -.015em; -webkit-font-smoothing: antialiased; }
+main { max-width: 460px; margin: 0 auto; padding: 24px 16px max(40px, env(safe-area-inset-bottom)); }
+h1, h2, p, dl, dd, ol { margin: 0; padding: 0; }
+h1 { font-size: 2.125rem; line-height: 1.12; font-weight: 700; letter-spacing: -.028em; }
+h2, legend { font-size: 1.25rem; line-height: 1.25; font-weight: 650; letter-spacing: -.022em; margin: 30px 16px 10px; padding: 0; }
+fieldset { border: 0; margin: 30px 0 0; padding: 0; }
+legend { margin-top: 0; } /* el margen superior de un legend no separa el fieldset */
+button, input, select { font: inherit; color: inherit; letter-spacing: inherit; }
+button { border: 0; background: none; padding: 0; cursor: pointer; touch-action: manipulation; }
+a { color: var(--enlace); }
+img, svg { display: block; max-width: 100%; }
+svg.i { width: 1.375rem; height: 1.375rem; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+:focus-visible { outline: 3px solid var(--enlace); outline-offset: 2px; }
+[hidden] { display: none !important; }
+.muted, .pie-grupo { color: var(--suave); font-size: .8125rem; line-height: 1.4; }
+.pie-grupo, .contacto, .campo-error { margin: 8px 16px 0; }
+.contacto { margin-top: 24px; text-align: center; font-size: .9375rem; }
+.num { font-variant-numeric: tabular-nums; }
+
+/* Lista agrupada: siempre opaca o con tinte plano. El vidrio es solo para lo que flota. */
+.grupo { background: var(--grupo); border-radius: 26px; overflow: hidden; }
+.fila, .campo { width: 100%; padding: 9px 16px; background: linear-gradient(var(--linea), var(--linea)) 16px 0 / calc(100% - 32px) 1px no-repeat; }
+.grupo > :first-child { background-image: none; }
+.fila { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; min-height: 54px; position: relative; }
+.fila > :first-child { flex: 1 1 5rem; }
+.fila small { display: block; font-size: .9375rem; color: var(--suave); margin-top: 1px; }
+.fila dd { color: var(--suave); overflow-wrap: anywhere; }
+label.fila { cursor: pointer; }
+label.fila:active { background-color: var(--relleno); }
+.fila input[type=radio] { position: absolute; opacity: 0; }
+.fila .tilde { opacity: 0; scale: .5; transition: scale .5s var(--resorte), opacity .12s; }
+.fila input:checked + .tilde { opacity: 1; scale: 1; }
+.fila:has(input:focus-visible) { outline: 3px solid var(--enlace); outline-offset: -3px; border-radius: 26px; }
+
+/* Botones: cápsula. Azul solo para la acción principal. */
+.btn { display: flex; align-items: center; justify-content: center; width: 100%; min-height: 52px; padding: 8px 22px; border-radius: 99px; background: var(--azul); color: #fff; font-weight: 600; text-align: center; text-decoration: none; transition: scale .45s var(--resorte); }
+.btn:active, .copiar:active, .paso button:active { scale: .96; }
+.btn:disabled { opacity: .7; cursor: wait; }
+.btn.gris { background: var(--grupo); color: var(--enlace); }
+.copiar { min-height: 44px; min-width: 44px; padding: 0 16px; border-radius: 99px; background: var(--relleno); color: var(--enlace); font-size: .9375rem; font-weight: 600; transition: scale .4s var(--resorte); }
+.copiar.ok { color: var(--verde); }
+.botones { display: grid; gap: 10px; margin: 18px 0 22px; }
+
+/* Avisos y errores: texto y color, nunca solo color. */
+.error, .aviso { padding: 14px 16px; border-radius: 22px; background: var(--grupo); line-height: 1.4; }
+.error { color: var(--rojo); }
+.error .btn { margin-top: 14px; }
+.campo-error { color: var(--rojo); font-size: .9375rem; line-height: 1.35; }
+
+/* ---------- Compra: el flyer tiñe toda la pantalla ---------- */
+.compra { --grupo: rgb(40 14 8 / .62); --linea: rgb(255 255 255 / .16); --relleno: rgb(255 255 255 / .15); --suave: rgb(255 255 255 / .8); --enlace: #fff; --texto: #fff; --rojo: #ffb3ab; color-scheme: dark; background: var(--flyer-base); }
+/* Capa fija aparte: background-attachment: fixed no funciona en iOS. */
+.compra::before { content: ""; position: fixed; inset: 0; z-index: -1; background: linear-gradient(rgb(50 14 4 / .5), rgb(36 10 4 / .72)), var(--flyer-fondo) center / cover; }
+.compra main { padding-top: 0; padding-bottom: calc(128px + env(safe-area-inset-bottom)); }
+.heroe { margin: 0 -16px; }
+.heroe img { width: 100%; height: auto; aspect-ratio: 1 / 1.06; object-fit: cover; object-position: top; -webkit-mask: linear-gradient(#000 68%, transparent); mask: linear-gradient(#000 68%, transparent); }
+.titular { position: relative; margin-top: -34px; text-align: center; }
+.titular h1 { font-size: min(2.75rem, 17vw); letter-spacing: -.035em; }
+.titular p { margin-top: 8px; font-weight: 500; line-height: 1.4; }
+#mi-orden { margin-top: 20px; }
+.paso { display: flex; align-items: center; background: var(--relleno); border-radius: 99px; }
+.paso button { width: 48px; height: 44px; display: grid; place-items: center; border-radius: 99px; transition: scale .4s var(--resorte); }
+.paso button:disabled { opacity: .35; cursor: default; }
+.paso input { width: 2.2em; height: 44px; padding: 0; border: 0; border-radius: 10px; background: none; text-align: center; font-size: 1.25rem; font-weight: 650; -moz-appearance: textfield; appearance: textfield; }
+.paso input::-webkit-inner-spin-button { -webkit-appearance: none; }
+.pasos { margin: 14px 16px 0; padding-left: 1.3em; font-size: .9375rem; line-height: 1.45; color: var(--suave); }
+#metodos > p { padding: 16px; border-radius: 0; background: none; }
+
+/* Barra de compra: vidrio difuso con tinte, y el contenido se apaga antes de pasar por debajo. */
+.barra { position: fixed; z-index: 3; left: 0; right: 0; bottom: max(14px, env(safe-area-inset-bottom)); margin: 0 auto; width: calc(100% - 28px); max-width: 432px; display: flex; align-items: center; gap: 12px; padding: 8px 8px 8px 24px; border-radius: 99px; background: rgb(52 22 14 / .66); box-shadow: inset 0 1px 0 rgb(255 255 255 / .26), inset 0 0 0 .5px rgb(255 255 255 / .26), 0 8px 30px rgb(0 0 0 / .2); -webkit-backdrop-filter: blur(22px) saturate(1.4); backdrop-filter: blur(22px) saturate(1.4); }
+.barra p { flex: 1 1 7rem; font-size: .8125rem; line-height: 1.25; }
+.barra strong { display: block; font-size: min(1.1875rem, 6vw); letter-spacing: -.025em; white-space: nowrap; }
+.barra .btn { width: auto; padding: 0 28px; }
+.compra::after { content: ""; position: fixed; z-index: 2; inset: auto 0 0; height: 116px; pointer-events: none; background: linear-gradient(transparent, rgb(36 10 4 / .8) 70%); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); -webkit-mask: linear-gradient(transparent, #000 45%); mask: linear-gradient(transparent, #000 45%); }
+
+/* ---------- Hoja de pago ---------- */
+/* Vuelve a los colores de sistema: vive dentro de la pantalla teñida por el flyer. */
+.hoja { --fondo: #f2f2f7; --grupo: #fff; --texto: #000; --suave: #62626a; --linea: #d1d1d6; --relleno: #e6e6eb; --enlace: #0066cc; --rojo: #d0021b; color-scheme: light; position: fixed; inset: auto 0 8px; width: calc(100% - 16px); max-width: 460px; max-height: calc(100vh - 28px); max-height: calc(100dvh - 28px); margin: 0 auto; padding: 0; border: 0; border-radius: 38px; overflow: hidden; background: var(--fondo); color: var(--texto); box-shadow: 0 12px 50px rgb(0 0 0 / .35); transition: translate .42s cubic-bezier(.32, .72, 0, 1), overlay .42s allow-discrete, display .42s allow-discrete; translate: 0 calc(100% + 20px); }
+@media (prefers-color-scheme: dark) {
+  .hoja { --fondo: #1c1c1e; --grupo: #2c2c2e; --texto: #fff; --suave: #aeaeb4; --linea: #444448; --relleno: #3a3a3c; --enlace: #6bb8ff; --rojo: #ff8a80; color-scheme: dark; }
+}
+.hoja[open] { display: flex; flex-direction: column; translate: 0 0; }
+.hoja.arrastre { transition: none; }
+.hoja::backdrop { background: rgb(0 0 0 / .4); }
+@starting-style { .hoja[open] { translate: 0 calc(100% + 20px); } }
+.hoja header { display: grid; grid-template-columns: 44px 1fr 44px; align-items: center; padding: 14px 14px 8px; text-align: center; touch-action: none; }
+.hoja header h2 { margin: 0; font-size: 1.0625rem; outline: 0; }
+.hoja header button { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--relleno); }
+.hoja section { overflow: hidden auto; overscroll-behavior: contain; padding: 4px 16px 18px; }
+.hoja .grupo + .grupo, .hoja #pagador, .hoja #pagador + .grupo { margin-top: 14px; }
+.hoja .btn { margin-top: 18px; }
+.hoja .error, .hoja .aviso { background: var(--grupo); margin-top: 14px; scroll-margin-bottom: 18px; }
+.monto { text-align: center; font-size: min(2.625rem, 11vw); font-weight: 700; letter-spacing: -.045em; line-height: 1.1; padding-top: 12px; }
+#tasa { text-align: center; font-size: .9375rem; margin-top: 4px; }
+#copiar-monto { display: block; margin: 12px auto 18px; }
+#destino .copiar { margin-right: -4px; }
+#destino dt { color: var(--suave); font-size: .8125rem; }
+#destino dd { color: var(--texto); }
+.campo label { display: block; font-size: .8125rem; color: var(--suave); letter-spacing: -.005em; }
+.campo input, .campo select { display: block; width: 100%; min-height: 1.875rem; padding: 0; border: 0; border-radius: 4px; outline: 0; background: none; }
+.campo select { margin-left: -4px; }
+.campo input::placeholder { color: var(--suave); opacity: 1; }
+.campo:focus-within { box-shadow: inset 0 0 0 2px var(--enlace); border-radius: 26px; }
+.campo:has([aria-invalid=true]) label { color: var(--rojo); font-weight: 600; }
+.campo .campo-error, .campo .muted { margin: 2px 0 4px; }
+/* Captura: toda la fila es el botón; el input queda encima para teclado y lector de pantalla. */
+.foto { position: relative; display: flex; align-items: center; gap: 14px; min-height: 76px; padding: 14px 16px; color: var(--enlace); font-weight: 500; }
+.foto input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+.foto:focus-within { box-shadow: inset 0 0 0 2px var(--enlace); border-radius: 26px; }
+.foto .marco { display: grid; place-items: center; width: 48px; height: 48px; flex: none; border-radius: 14px; overflow: hidden; background: var(--relleno); }
+.foto .marco > * { grid-area: 1 / 1; }
+.preview { width: 48px; height: 48px; object-fit: cover; background: var(--relleno); }
+#leimos { margin: 8px 16px 0; }
+.preview.leyendo { animation: latir 1.1s ease-in-out infinite; }
+#leimos.leyendo::after { content: ""; animation: puntos 1.2s steps(4, end) infinite; }
+@keyframes latir { 50% { opacity: .4; } }
+@keyframes puntos { 25% { content: "."; } 50% { content: ".."; } 75% { content: "..."; } }
+/* "Pagué yo": interruptor. */
+.check { display: flex; align-items: center; gap: 12px; min-height: 54px; padding: 9px 16px; font-size: .9375rem; background: linear-gradient(var(--linea), var(--linea)) 16px 0 / calc(100% - 32px) 1px no-repeat; }
+.check span { flex: 1; order: -1; }
+.check input { -webkit-appearance: none; appearance: none; flex: none; width: 51px; height: 31px; margin: 0; border-radius: 99px; background: radial-gradient(circle 13.5px at 15.5px 50%, #fff 97%, transparent) #8e8e93; cursor: pointer; transition: background-position .25s; }
+.check input:checked { background: radial-gradient(circle 13.5px at 35.5px 50%, #fff 97%, transparent) #1f8f3f; }
+
+/* ---------- Orden ---------- */
+.estado { display: flex; align-items: center; gap: 8px; margin-top: 6px; font-weight: 600; color: var(--naranja); }
+.estado.aprobada { color: var(--verde); }
+.estado.rechazada { color: var(--rojo); }
+.espera, main > .aviso, main > .error { margin: 16px 0 22px; line-height: 1.4; }
+.espera p + p { margin-top: 10px; }
+main > .aviso { padding: 0; background: none; }
+.carro { display: flex; align-items: flex-start; gap: 12px; margin: -12px -16px -22px; padding: 12px 16px 36px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+.carro::-webkit-scrollbar { display: none; }
+.carro > * { flex: 0 0 calc(100% - 28px); scroll-snap-align: center; }
+.carro > :only-child { flex-basis: 100%; }
+.puntos { display: flex; justify-content: center; gap: 8px; padding: 12px 0 0; }
+.puntos i { width: 8px; height: 8px; border-radius: 50%; background: var(--suave); opacity: .35; transition: opacity .2s; }
+.puntos i.ya { opacity: 1; }
+/* Con ratón no hay gesto para deslizar: las entradas van una debajo de otra. */
+@media (hover: hover) and (pointer: fine) {
+  .carro { flex-direction: column; align-items: stretch; gap: 24px; overflow: visible; }
+  .carro > * { flex: none; }
+  .puntos { display: none; }
+}
+
+/* ---------- Entrada: pase como los de Wallet. El QR siempre negro sobre blanco. ---------- */
+.boleto { position: relative; isolation: isolate; border-radius: 30px; overflow: hidden; color: #fff; background: linear-gradient(rgb(60 18 6 / .28), rgb(36 10 4 / .7) 60%), var(--flyer-fondo) center / cover var(--flyer-base); box-shadow: 0 10px 34px rgb(0 0 0 / .24); }
+.boleto > img { width: 100%; height: auto; aspect-ratio: 1 / .82; object-fit: cover; object-position: top; -webkit-mask: linear-gradient(#000 74%, transparent); mask: linear-gradient(#000 74%, transparent); }
+.boleto .info { display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; padding: 2px 20px 14px; font-size: .9375rem; font-weight: 500; line-height: 1.35; }
+.boleto .info > :last-child { text-align: right; }
+.boleto h2 { margin: 0; font-size: 1.5rem; font-weight: 700; letter-spacing: -.03em; line-height: 1.15; }
+.qr { padding: 0 20px 18px; text-align: center; font-size: .9375rem; font-weight: 500; }
+.qr svg { width: min(92%, 268px); height: auto; margin: 0 auto 10px; border-radius: 20px; background: #fff; }
+.qr .muted { color: rgb(255 255 255 / .86); font-size: .875rem; margin-top: 2px; }
+.qr .btn { margin-top: 14px; min-height: 48px; background: rgb(255 255 255 / .2); color: #fff; }
+.qr .error { color: #d0021b; background: #fff; }
+.boleto-datos { display: flex; justify-content: space-between; gap: 12px; padding: 12px 20px 16px; border-top: 1px solid rgb(255 255 255 / .22); font-size: .9375rem; font-weight: 600; }
+.boleto-datos dt { font-size: .8125rem; font-weight: 400; color: rgb(255 255 255 / .86); }
+.boleto-datos a { color: #fff; }
+.apoyo { padding: 12px 20px 16px; background: #fff; color: #000; }
+.apoyo .de { font-size: .8125rem; color: #62626a; }
+.apoyo .logos, .apoyo.una { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.apoyo .logos { margin-top: 8px; }
+.apoyo img { flex: 0 1 auto; height: auto; }
+/* Boletos de marca: rotan por orden (MARCAS en comun.js). Malportada va oscurecido para que el blanco pase 4,5:1. */
+.con-marca { background: var(--marca); }
+.zulia { --marca: #06205c; }
+.malportada { --marca: #b80000; }
+.bandera { --marca: #111; }
+.entrada .aviso { text-align: center; font-size: .9375rem; color: var(--suave); }
+
+@media (prefers-reduced-transparency: reduce) { .barra { background: var(--flyer-oscuro); -webkit-backdrop-filter: none; backdrop-filter: none; } }
+@media (prefers-contrast: more) {
+  :root { --azul: #0058b8; --suave: #3c3c43; --linea: #8e8e93; }
+  .compra { --suave: #fff; --grupo: var(--flyer-oscuro); --linea: rgb(255 255 255 / .5); }
+  .compra::before { background: var(--flyer-oscuro); }
+  .barra { background: var(--flyer-oscuro); box-shadow: 0 0 0 1px #fff; }
+  .hoja { --suave: #3c3c43; --linea: #8e8e93; }
+}
+@media (prefers-contrast: more) and (prefers-color-scheme: dark) { :root, .hoja { --suave: #d1d1d6; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; } }

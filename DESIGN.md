@@ -131,9 +131,28 @@ components:
 
 <!-- MUNDO ELEGIDO el 26-oct-2026 con Mau, antes de implementarse en ticketera/t.css. Los tokens son la decisión, no una extracción. Vuelve a correr $impeccable document cuando el CSS lo aplique, para capturar lo que de verdad quedó. -->
 <!-- 27-oct-2026: se evaluó "vidrio líquido" (iOS 26) para la compra, con mock lado a lado en https://claude.ai/artifact/GB15d2EZCuBqCJDeRNwzGY. Mau se quedó con Fotocopia. No volver a proponerlo para esta fiesta. -->
+<!-- 9-dic-2026: Mau cambió esa decisión para la v2 y aprobó la estética de iOS en las páginas del comprador (prototipo: https://claude.ai/artifact/9PbXHYz5W6nYRgcdCU9ffm). Los tokens de arriba y las secciones desde "Overview" describen solo admin y portero. -->
+
+# Comprador: estética de iOS (v2, 9-dic-2026)
+
+Rige `index.html`, `orden.html` y `entrada.html`; vive en `ticketera/comprador.css`. Modelos: Apple Invites
+(compra), Apple Pay (hoja de pago) y los pases de Wallet (entrada). Admin y portero siguen en "Fotocopia en
+el poste" (`t.css`), descrito más abajo.
+
+- **El flyer manda en la compra.** Va de borde a borde, se disuelve en su propio color y tiñe la pantalla.
+  Con cada fiesta cambian `flyer-*.jpg`, `fondo-*.jpg` (el flyer a 120 px, desenfocado), las tres variables
+  `--flyer-*` de `comprador.css` y `FIESTA` en `comun.js`. Los textos fijos de `index.html` también.
+- **Vidrio solo en lo que flota.** Hoy, una pieza: la barra de compra. Listas, tarjetas y hoja son opacas o de tinte plano.
+- **Azul `#0071e3` solo para la acción principal.** El resto son grises de sistema, en claro y oscuro según el teléfono.
+- **Tipografía del sistema** (SF en Apple, Inter en los demás), en `rem`: aguanta el texto al 200 %.
+- **Formas:** grupos de 26 px, hoja de 38, pase de 30, botones en cápsula de 52 px; objetivos de 44 px o más.
+- **Hoja de pago:** un `<dialog>` con dos pasos (pagar, reportar). El paso abierto va en el borrador, para volver a él tras la app del banco.
+- **QR:** negro sobre blanco con 4 módulos de margen blanco. El pase es oscuro: sin ese margen hay lectores que fallan.
+- **Boletos de marca:** el color de la marca sustituye al tinte del flyer en el pase, y su logo va solo en el pie blanco.
+- **Respaldo:** nada de `light-dark()`; sin `backdrop-filter`, `linear()` ni `@starting-style` la compra funciona igual.
 
 
-# Design System: Sindicato Baba
+# Admin y portero: Fotocopia en el poste
 
 ## Overview
 

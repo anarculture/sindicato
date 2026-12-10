@@ -68,6 +68,12 @@ async function caso(nombre, fn) {
 }
 // La captura se sube y se lee al elegirla (issue #7): espera a que la lectura termine, bien o mal.
 const leida = (page) => page.waitForFunction(() => { const p = document.querySelector("#leimos"); return p && !p.hidden && !p.textContent.includes("Leyendo"); });
+// El pago y el reporte viven en una hoja (<dialog>): "Pagar" la abre y "Ya pagué" pasa al reporte.
+async function reportar(page) {
+  if (!(await page.isVisible("#pago"))) await page.click("#pagar");
+  await page.click("#ya-pague");
+}
+const cerrarHoja = async (page) => { await page.keyboard.press("Escape"); await page.waitForSelector("#hoja", { state: "hidden" }); };
 const foto = (page, n) => page.screenshot({ path: join(OUT, `${n}.png`), fullPage: true });
 
 // ---------- compra ----------
@@ -83,6 +89,7 @@ await caso("compra: pasos ocultos, monto en euros a tasa BCV, copiar plano, vali
 
   await page.fill("#cantidad", "3");
   await page.check("input[value=pago_movil_bnc]");
+  await page.click("#pagar");
   await page.waitForSelector("#pago:not([hidden])");
   a.equal(await page.isHidden("#reporte"), true, "paso 3 apareció sin tocar 'Ya pagué'");
   a.equal(await page.textContent("#monto"), "Bs 29.792,65", "monto no es 3 x 10 EUR x tasa euro");
@@ -94,7 +101,7 @@ await caso("compra: pasos ocultos, monto en euros a tasa BCV, copiar plano, vali
   a.equal(await page.evaluate(() => navigator.clipboard.readText()), "04145287337", "portapapeles");
   await foto(page, "02-compra-pago-movil");
 
-  await page.click("#ya-pague");
+  await reportar(page);
   await page.waitForSelector("#reporte:not([hidden])");
   await page.fill("#referencia", "712283");
   await page.selectOption("#pagador-banco", "Mercantil");
@@ -109,6 +116,8 @@ await caso("compra: pasos ocultos, monto en euros a tasa BCV, copiar plano, vali
   writeFileSync(png, Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==", "base64"));
   await page.setInputFiles("#captura", png);
   a.equal(await page.isVisible("#preview"), true, "sin miniatura de la captura");
+  a.equal(await page.evaluate(() => { const r = document.getElementById("preview").getBoundingClientRect(); return document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2).id; }),
+    "captura", "tocar la miniatura no deja cambiar la captura");
   await leida(page);
   llamadas.length = 0;
   await page.click("#enviar");
@@ -130,9 +139,11 @@ await caso("compra: cantidad fuera de rango avisa en vez de recortar; zelle en d
   await page.goto(`${URLBASE}/index.html`);
   await page.waitForSelector("#metodos input");
   await page.check("input[value=zelle]");
+  await page.click("#pagar");
   await page.waitForSelector("#pago:not([hidden])");
   a.equal(await page.textContent("#monto"), "$10");
   a.equal(await page.textContent("#l-referencia"), "Número de confirmación de Zelle");
+  await cerrarHoja(page);
   await page.fill("#cantidad", "15");
   a.equal(await page.isVisible("#e-cantidad"), true, "no avisa con 15 entradas");
   a.equal(await page.inputValue("#cantidad"), "15", "recortó la cantidad en silencio");
@@ -147,7 +158,7 @@ await caso("compra: un WhatsApp por entrada, error antes de registrar, recarga l
   await page.waitForSelector("#metodos input");
   await page.fill("#cantidad", "3");
   await page.check("input[value=zelle]");
-  await page.click("#ya-pague");
+  await reportar(page);
   a.equal(await page.locator("#telefono, #otros-wa input[type=tel]").count(), 3, "cantidad 3 sin 3 campos de WhatsApp");
   a.equal(await page.textContent("label[for=telefono]"), "Tu WhatsApp");
   a.equal(await page.textContent("label[for=wa-3]"), "WhatsApp de la entrada 3");
@@ -188,7 +199,7 @@ await caso("compra: referencia de 5 caracteres marca error sin registrar; con 6 
   await page.goto(`${URLBASE}/index.html`);
   await page.waitForSelector("#metodos input");
   await page.check("input[value=pago_movil_bnc]");
-  await page.click("#ya-pague");
+  await reportar(page);
   a.equal(await page.getAttribute("#referencia", "placeholder"), "La leemos de la captura; revisa que sea la de tu pago.", "hint de la referencia");
   await page.fill("#referencia", "0-12.283"); // 5 tras normalizar: el cero a la izquierda no cuenta
   await page.selectOption("#pagador-banco", "BNC");
@@ -219,7 +230,7 @@ await caso("compra: pago móvil pide banco, teléfono y cédula del pagador; p_p
   await page.goto(`${URLBASE}/index.html`);
   await page.waitForSelector("#metodos input");
   await page.check("input[value=pago_movil_bnc]");
-  await page.click("#ya-pague");
+  await reportar(page);
   for (const id of ["pagador-banco", "pagador-telefono", "pagador-cedula"]) a.equal(await page.isVisible(`#${id}`), true, `sin #${id} en pago móvil`);
   for (const id of ["pagador-titular", "pagador-id"]) a.equal(await page.isHidden(`#${id}`), true, `#${id} visible en pago móvil`);
   await page.fill("#referencia", "712283");
@@ -251,7 +262,7 @@ await caso("compra: pago móvil pide banco, teléfono y cédula del pagador; p_p
   await z.goto(`${URLBASE}/index.html`);
   await z.waitForSelector("#metodos input");
   await z.check("input[value=zelle]");
-  await z.click("#ya-pague");
+  await reportar(z);
   a.equal(await z.isVisible("#pagador-titular"), true, "sin titular en Zelle");
   for (const id of ["pagador-banco", "pagador-telefono", "pagador-cedula", "pagador-id"]) a.equal(await z.isHidden(`#${id}`), true, `#${id} visible en Zelle`);
   await ctx.close();
@@ -279,7 +290,7 @@ await caso("lectura: elegir la captura la sube, la lee y precarga la referencia 
   await page.goto(`${URLBASE}/index.html`);
   await page.waitForSelector("#metodos input");
   await page.check("input[value=pago_movil_bnc]");
-  await page.click("#ya-pague");
+  await reportar(page);
   llamadas.length = 0;
   await page.setInputFiles("#captura", join(tmpdir(), "captura-test.png"));
   await leida(page);
@@ -287,11 +298,15 @@ await caso("lectura: elegir la captura la sube, la lee y precarga la referencia 
   a.equal(await page.inputValue("#referencia"), "61540227", "no precargó la referencia");
   a.equal(await page.textContent("#leimos"), "Leímos: Bs 9.930,88 · ref 61540227 · 27/10 21:03");
   a.equal(await page.locator("#avisos-lectura .aviso").count(), 0, "aviso con monto y método correctos");
+  await cerrarHoja(page);
   await page.fill("#cantidad", "2");
+  await reportar(page);
   await page.waitForSelector("#avisos-lectura .aviso");
   a.ok((await page.textContent("#avisos-lectura")).includes("El monto leído (Bs 9.930,88) no es el de la orden"), "sin aviso de monto");
   await foto(page, "03e-compra-lectura-monto");
+  await cerrarHoja(page);
   await page.fill("#cantidad", "1");
+  await reportar(page);
   await page.fill("#telefono", "04141234567");
   await datosComprador(page, "pago_movil");
   await page.click("#enviar");
@@ -307,7 +322,7 @@ await caso("compra: 'Pagué yo' copia cédula y teléfono del pago móvil y los 
   await page.goto(`${URLBASE}/index.html`);
   await page.waitForSelector("#metodos input");
   await page.check("input[value=pago_movil_bnc]");
-  await page.click("#ya-pague");
+  await reportar(page);
   a.equal(await page.isVisible("#l-mismo"), true, "sin la casilla 'Pagué yo' en pago móvil");
   await page.fill("#pagador-telefono", "04129988776");
   await page.fill("#pagador-cedula", "V9876543");
@@ -319,9 +334,113 @@ await caso("compra: 'Pagué yo' copia cédula y teléfono del pago móvil y los 
   await page.uncheck("#mismo");
   await page.fill("#pagador-cedula", "V1111111");
   a.equal(await page.inputValue("#cedula"), "V9876544", "copió con la casilla apagada");
+  await cerrarHoja(page);
   await page.check("input[value=zelle]");
+  await reportar(page);
   a.equal(await page.isVisible("#l-mismo"), false, "la casilla aparece en Zelle");
   await foto(page, "03f-compra-pague-yo");
+  await ctx.close();
+});
+
+await caso("compra: con 'Pagué yo' marcado, recargar al volver del banco deja el formulario vivo y el reporte abierto", async () => {
+  const ctx = await pagina({ tasa: VENTA });
+  const page = await ctx.newPage();
+  const errores = [];
+  page.on("pageerror", (e) => errores.push(e.message));
+  await page.goto(`${URLBASE}/index.html`);
+  await page.waitForSelector("#metodos input");
+  await page.check("input[value=pago_movil_bnc]");
+  await reportar(page);
+  await page.fill("#pagador-telefono", "04129988776");
+  await page.fill("#pagador-cedula", "V9876543");
+  await page.check("#mismo");
+  await page.fill("#nombre", "Ana Pérez");
+  await page.reload();
+  await page.waitForSelector("#metodos input");
+  await page.waitForSelector("#reporte:not([hidden])", { timeout: 3000 }).catch(() => {}); // sin hoja, que hable el error de JavaScript
+  a.deepEqual(errores, [], `error de JavaScript al recargar: ${errores[0]}`);
+  a.equal(await page.isVisible("#reporte"), true, "no volvió al reporte");
+  a.equal(await page.textContent("#monto"), "Bs 9.930,88", "sin monto tras recargar");
+  a.equal(await page.inputValue("#cedula"), "V9876543", "perdió la cédula copiada");
+  await ctx.close();
+});
+
+// Reporte de Zelle completo, listo para enviar.
+async function llenarZelle(page) {
+  await page.goto(`${URLBASE}/index.html`);
+  await page.waitForSelector("#metodos input");
+  await page.check("input[value=zelle]");
+  await reportar(page);
+  await page.fill("#referencia", "ZX12345");
+  await page.fill("#pagador-titular", "Ana Pérez");
+  await page.fill("#nombre", "Ana Pérez");
+  await page.fill("#cedula", "V12345678");
+  await page.fill("#telefono", "04141234567");
+  await page.setInputFiles("#captura", join(tmpdir(), "captura-test.png"));
+  await leida(page);
+}
+
+await caso("compra: cerrar la hoja durante el envío no esconde el error ni revive el borrador de una orden registrada", async () => {
+  const ctx = await pagina({ tasa: VENTA, storage: { Key: "x" }, revisar: {} });
+  let responder;
+  await ctx.route(/crear_orden/, async (route) => { // el servidor contesta cuando el caso lo decide
+    const [status, body] = await new Promise((r) => (responder = r));
+    await route.fulfill({ status, contentType: "application/json", body: JSON.stringify(body) });
+  });
+  const page = await ctx.newPage();
+  await llenarZelle(page);
+  let pedido = page.waitForRequest(/crear_orden/);
+  await page.click("#enviar");
+  await pedido;
+  await cerrarHoja(page);
+  responder([400, { message: "referencia_usada" }]);
+  await page.waitForSelector("#error:not([hidden])", { state: "attached" });
+  a.equal(await page.isVisible("#error"), true, "el error quedó dentro de la hoja cerrada");
+  a.ok((await page.textContent("#error")).includes("ya se usó"));
+
+  // Registrada: mientras carga orden.html, cerrar la hoja no vuelve a guardar lo que ya se envió.
+  await ctx.route(/orden\.html/, (route) => route.fulfill({ status: 204 })); // 204: el navegador se queda en la compra
+  pedido = page.waitForRequest(/crear_orden/);
+  await page.click("#enviar");
+  await pedido;
+  const navega = page.waitForResponse(/orden\.html/);
+  responder([200, { numero: 15, token: TOKENS[0] }]);
+  await navega;
+  await cerrarHoja(page);
+  a.equal(await page.evaluate(() => localStorage.getItem("ticketera-borrador")), null, "el borrador de la orden enviada volvió");
+  await ctx.close();
+});
+
+await caso("compra: el rechazo del servidor se ve sin desplazar la hoja en un teléfono bajo", async () => {
+  const ctx = await pagina({ tasa: VENTA, storage: { Key: "x" }, crear_orden: { __status: 400, message: "referencia_usada" } });
+  const page = await ctx.newPage();
+  await page.setViewportSize({ width: 390, height: 664 });
+  await llenarZelle(page);
+  await page.click("#enviar");
+  await page.waitForSelector("#error:not([hidden])");
+  const [abajo, borde] = await page.evaluate(() => ["error", "hoja"].map((id) => document.getElementById(id).getBoundingClientRect().bottom));
+  a.ok(abajo <= borde, `el error termina en ${abajo} y la hoja en ${borde}`);
+  await foto(page, "03g-compra-error-servidor");
+  await ctx.close();
+});
+
+await caso("compra: en escritorio, soltar fuera una selección de texto no cierra la hoja; un clic fuera sí", async () => {
+  const ctx = await pagina({ tasa: VENTA });
+  const page = await ctx.newPage();
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.goto(`${URLBASE}/index.html`);
+  await page.waitForSelector("#metodos input");
+  await page.check("input[value=zelle]");
+  await page.click("#pagar");
+  await page.waitForFunction(() => !document.getElementById("hoja").getAnimations().length);
+  const c = await page.locator("#monto").boundingBox();
+  await page.mouse.move(c.x + c.width / 2, c.y + c.height / 2);
+  await page.mouse.down();
+  await page.mouse.move(60, 400, { steps: 6 });
+  await page.mouse.up();
+  a.equal(await page.evaluate(() => document.getElementById("hoja").open), true, "la selección cerró la hoja");
+  await page.mouse.click(60, 400);
+  await page.waitForSelector("#hoja", { state: "hidden" });
   await ctx.close();
 });
 
@@ -331,7 +450,7 @@ await caso("lectura: Zelle con comprobante de pago móvil avisa el método y pre
   await page.goto(`${URLBASE}/index.html`);
   await page.waitForSelector("#metodos input");
   await page.check("input[value=zelle]");
-  await page.click("#ya-pague");
+  await reportar(page);
   await page.fill("#referencia", "ZX778899");
   await page.setInputFiles("#captura", join(tmpdir(), "captura-test.png"));
   await leida(page);
@@ -339,6 +458,7 @@ await caso("lectura: Zelle con comprobante de pago móvil avisa el método y pre
   a.equal(await page.inputValue("#nombre"), "Ana Pérez", "no precargó el nombre en Zelle");
   a.ok((await page.textContent("#avisos-lectura")).includes("El comprobante parece de pago móvil y elegiste Zelle"), "sin aviso de método");
   await foto(page, "03f-compra-lectura-metodo");
+  await cerrarHoja(page);
   await page.check("input[value=pago_movil_bnc]");
   await page.waitForFunction(() => !document.querySelector("#avisos-lectura").textContent.includes("parece de"));
   await ctx.close();
@@ -352,7 +472,7 @@ await caso("lectura: otra captura cuya lectura falla no hereda la referencia le�
   await page.goto(`${URLBASE}/index.html`);
   await page.waitForSelector("#metodos input");
   await page.check("input[value=pago_movil_bnc]");
-  await page.click("#ya-pague");
+  await reportar(page);
   await page.setInputFiles("#captura", join(tmpdir(), "captura-test.png"));
   await leida(page);
   a.equal(await page.inputValue("#referencia"), "61540227");
@@ -372,7 +492,7 @@ await caso("lectura: lo leído con HTML no se inyecta en la página", async () =
   await page.goto(`${URLBASE}/index.html`);
   await page.waitForSelector("#metodos input");
   await page.check("input[value=pago_movil_bnc]");
-  await page.click("#ya-pague");
+  await reportar(page);
   await page.setInputFiles("#captura", join(tmpdir(), "captura-test.png"));
   await leida(page);
   a.equal(await page.locator("#xss1, #xss2").count(), 0, "lo leído se inyectó como HTML");
@@ -390,7 +510,7 @@ await caso("lectura: si falla (429) avisa y el formulario se envía igual", asyn
   await page.goto(`${URLBASE}/index.html`);
   await page.waitForSelector("#metodos input");
   await page.check("input[value=zelle]");
-  await page.click("#ya-pague");
+  await reportar(page);
   await page.setInputFiles("#captura", join(tmpdir(), "captura-test.png"));
   await leida(page);
   a.equal(await page.textContent("#leimos"), "No pudimos leer la captura; escribe la referencia");
@@ -413,6 +533,52 @@ await caso("compra: 'Ver mi orden' si ya compró; borrador restaurado tras recar
   a.equal(await page.isChecked("input[value=zelle]"), true, "método no restaurado");
   a.equal(await page.isHidden("#reporte"), false, "paso 3 cerrado con borrador a medias");
   a.equal(await page.inputValue("#nombre"), "Ana");
+  await ctx.close();
+});
+
+await caso("compra: 'Pagar' sin método avisa; + y − respetan 1 a 10; el total de la barra sigue al método", async () => {
+  const ctx = await pagina({ tasa: VENTA });
+  const page = await ctx.newPage();
+  await page.goto(`${URLBASE}/index.html`);
+  await page.waitForSelector("#metodos input");
+  a.equal(await page.isDisabled("#menos"), true, "deja bajar de 1");
+  await page.click("#pagar");
+  a.equal(await page.textContent("#e-metodos"), "Elige un método de pago.");
+  a.equal(await page.isHidden("#hoja"), true, "abrió la hoja sin método");
+  for (let i = 0; i < 9; i++) await page.click("#mas");
+  a.equal(await page.inputValue("#cantidad"), "10");
+  a.equal(await page.isDisabled("#mas"), true, "deja pasar de 10");
+  a.equal(await page.textContent("#total"), "$100");
+  await page.check("input[value=pago_movil_bnc]");
+  a.equal(await page.isHidden("#e-metodos"), true, "el error sigue tras elegir método");
+  a.equal(await page.textContent("#total"), "Bs 99.308,84", "la barra no muestra el monto en bolívares");
+  await ctx.close();
+});
+
+await caso("compra: la hoja vuelve al mismo paso tras la recarga; Escape, ‹ y deslizar la cierran sin perder lo escrito", async () => {
+  const ctx = await pagina({ tasa: VENTA });
+  const page = await ctx.newPage();
+  await page.goto(`${URLBASE}/index.html`);
+  await page.waitForSelector("#metodos input");
+  await page.check("input[value=pago_movil_bnc]");
+  await page.click("#pagar");
+  await page.reload(); // el teléfono descartó la pestaña mientras pagaba en el banco
+  await page.waitForSelector("#pago:not([hidden])");
+  a.equal(await page.textContent("#t-hoja"), "Paga este monto");
+  await page.click("#ya-pague");
+  await page.fill("#referencia", "712283");
+  await page.click("#atras");
+  a.equal(await page.isVisible("#pago"), true, "‹ no volvió a los datos de pago");
+  const c = await page.locator("#t-hoja").boundingBox();
+  await page.mouse.move(c.x + 20, c.y + 8);
+  await page.mouse.down();
+  await page.mouse.move(c.x + 20, c.y + 220, { steps: 6 });
+  await page.mouse.up();
+  await page.waitForSelector("#hoja", { state: "hidden" });
+  await page.reload();
+  await page.waitForSelector("#metodos input");
+  a.equal(await page.isHidden("#hoja"), true, "la hoja cerrada a mano se reabrió sola");
+  a.equal(await page.inputValue("#referencia"), "712283", "perdió la referencia al cerrar");
   await ctx.close();
 });
 
@@ -469,6 +635,42 @@ await caso("orden aprobada: QR por entrada, enviar a un amigo, consejo de captur
   a.equal(await p3.locator(".qr svg").count(), 3, "la copia vieja sin red no pintó los QR");
   a.ok((await p3.textContent(".qr")).includes(`Código de respaldo: ${TOKENS[0].slice(0, 8)}`), "copia vieja sin código de respaldo");
   await vieja.close();
+});
+
+await caso("orden aprobada: el carrusel sigue en la misma entrada al reintentar sin señal y al volver la señal", async () => {
+  const aprobada = { ...ORDEN, estado: "aprobada", entradas: TOKENS.map((token) => ({ token })) };
+  let sinRed = true;
+  const ctx = await pagina({ ver_orden: aprobada }, { offline: () => sinRed, storage: { [`ticketera-orden-${TOKENS[0]}`]: JSON.stringify(aprobada) } });
+  const page = await ctx.newPage();
+  await page.clock.install();
+  await page.goto(`${URLBASE}/orden.html?t=${TOKENS[0]}`);
+  await page.waitForSelector(".carro");
+  const x = await page.evaluate(() => { const c = document.querySelector(".carro"); c.scrollLeft = c.scrollWidth; return c.scrollLeft; });
+  a.ok(x > 0, "el carrusel no se desplaza");
+  for (const red of [false, true]) {
+    sinRed = !red;
+    await page.evaluate(() => document.querySelector(".carro").setAttribute("data-viejo", ""));
+    await page.clock.fastForward(30000);
+    await page.waitForSelector(".carro:not([data-viejo])");
+    a.equal(await page.evaluate(() => document.querySelector(".carro").scrollLeft), x, red ? "volvió a la entrada 1 al volver la señal" : "volvió a la entrada 1 al reintentar");
+    await page.waitForFunction(() => document.querySelector(".puntos i:last-child").classList.contains("ya"), null, { timeout: 3000 });
+  }
+  a.ok(!(await page.textContent("main")).includes("sin conexión"), "con señal sigue diciendo que es una copia");
+  await ctx.close();
+});
+
+await caso("orden aprobada: con ratón las entradas van apiladas, sin nada escondido a los lados", async () => {
+  const ctx = await browser.newContext({ viewport: { width: 1280, height: 800 } });
+  await ctx.route(/ver_orden/, (route) => route.fulfill({ contentType: "application/json", body: JSON.stringify({ ...ORDEN, estado: "aprobada", entradas: TOKENS.map((token) => ({ token })) }) }));
+  const page = await ctx.newPage();
+  await page.goto(`${URLBASE}/orden.html?t=${TOKENS[0]}`);
+  await page.waitForSelector(".qr svg");
+  const r = await page.$$eval(".carro > *", (bs) => bs.map((b) => { const q = b.getBoundingClientRect(); return [q.left, q.top, q.bottom]; }));
+  a.equal(new Set(r.map(([x]) => x)).size, 1, "entradas a los lados");
+  a.ok(r[1][1] >= r[0][2] && r[2][1] >= r[1][2], "entradas encimadas");
+  a.equal(await page.isVisible(".puntos"), false, "puntos de un carrusel que no existe");
+  await foto(page, "05b-orden-escritorio");
+  await ctx.close();
 });
 
 await caso("orden rechazada con motivo y salida por WhatsApp; sin red y sin copia; no encontrada", async () => {

@@ -5,11 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tu entrada · Sindicato</title>
 <link rel="icon" href="data:,">
-<link rel="stylesheet" href="t.css">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&display=swap">
+<link rel="stylesheet" href="comprador.css">
 <script src="qrcode.min.js" defer></script>
 <script src="comun.js" defer></script>
 </head>
-<body>
+<body class="entrada">
 <main id="m"><p class="muted" role="status">Cargando…</p></main>
 <script>
 addEventListener("DOMContentLoaded", async () => {
@@ -19,8 +21,8 @@ addEventListener("DOMContentLoaded", async () => {
 
   function pintar(e, desdeCache) {
     m.innerHTML = `
-      <div class="aviso"><strong>Haz captura de pantalla de este QR ahora.</strong> En la puerta sube el brillo y muéstralo.${desdeCache ? " Mostrando copia guardada, sin conexión." : ""}</div>
-      ${boleto(e, token)}`;
+      ${boleto(e, token)}
+      <div class="aviso"><strong>Haz captura de pantalla de este QR ahora.</strong> En la puerta sube el brillo y muéstralo.${desdeCache ? " Mostrando copia guardada, sin conexión." : ""}</div>`;
   }
 
   let e;
@@ -29,7 +31,7 @@ addEventListener("DOMContentLoaded", async () => {
   } catch (err) {
     const copia = leer(CACHE);
     if (err instanceof ErrorRed && copia) return pintar(copia, true);
-    m.innerHTML = `<p class="error" role="alert">${esc(err.message)}</p><p><button type="button" class="sec" onclick="location.reload()">Reintentar</button></p>`;
+    m.innerHTML = `<p class="error" role="alert">${esc(err.message)}</p><p><button type="button" class="btn gris" onclick="location.reload()">Reintentar</button></p>`;
     return;
   }
   if (!e) {

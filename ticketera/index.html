@@ -2,111 +2,158 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Entradas · Sindicato · jueves 10 de diciembre</title>
 <link rel="icon" href="data:,">
-<link rel="stylesheet" href="t.css">
+<meta name="theme-color" content="#f0321a">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&display=swap">
+<link rel="stylesheet" href="comprador.css">
 <script src="comun.js" defer></script>
 </head>
-<body>
+<body class="compra">
 <main>
-  <img class="banner" src="banner-la-peste.jpg" alt="LA PESTE en letras de burbuja azules sobre fondo naranja; el dúo con lentes de sol y el lineup al lado" width="1080" height="810">
-  <h1>Sindicato</h1>
-  <p class="sub"><strong>La Peste · jueves 10 de diciembre · 21:00 · Studio 74</strong></p>
-  <p class="muted">Preventa <span id="precio">$10</span> por entrada</p>
-  <p id="mi-orden" hidden><a class="btn sec" id="mi-orden-link" href="#">Ver mi orden</a></p>
-
-  <ol class="pasos">
-    <li>Pagas por transferencia a la cuenta del organizador.</li>
-    <li>Subes la captura del pago aquí mismo.</li>
-    <li>Confirmamos el pago en el banco y te llegan tus entradas con QR.</li>
-  </ol>
+  <div class="heroe"><img src="flyer-la-peste.jpg" alt="LA PESTE en letras de burbuja azules sobre fondo naranja; el dúo con lentes de sol y el lineup al lado" width="840" height="1050"></div>
+  <div class="titular">
+    <h1>La Peste</h1>
+    <p>Jueves 10 de diciembre, 21:00<br>Studio 74, Chacaíto</p>
+  </div>
+  <p id="mi-orden" hidden><a class="btn gris" id="mi-orden-link" href="#">Ver mi orden</a></p>
 
   <form id="f" novalidate>
-    <section class="card">
-      <h2>1. ¿Cuántas y cómo pagas?</h2>
-      <label for="cantidad">Entradas</label>
-      <input id="cantidad" name="cantidad" type="number" min="1" max="10" value="1" inputmode="numeric" required>
-      <p class="campo-error" id="e-cantidad" hidden></p>
-      <fieldset class="opciones">
-        <legend>Método de pago</legend>
-        <div id="metodos"><p class="muted">Cargando…</p></div>
-      </fieldset>
-    </section>
-
-    <section class="card" id="pago" hidden>
-      <h2>2. Paga este monto</h2>
-      <div class="monto-fila">
-        <p class="monto" id="monto"></p>
-        <button type="button" class="sec copiar" id="copiar-monto" data-copiar="">Copiar monto</button>
-      </div>
-      <p class="muted" id="tasa"></p>
-      <dl class="datos" id="destino"></dl>
-      <p class="muted">Paga el monto exacto. Si tu banco cobra comisión, no la descuentes del monto.</p>
-      <button type="button" class="full" id="ya-pague">Ya pagué, reportar el pago</button>
-    </section>
-
-    <section class="card" id="reporte" hidden>
-      <h2>3. Reporta tu pago</h2>
-      <label for="captura">Captura del comprobante</label>
-      <input id="captura" name="captura" type="file" accept="image/jpeg,image/png,image/webp" required>
-      <img id="preview" class="preview" alt="Vista previa de la captura elegida" hidden>
-      <p class="campo-error" id="e-captura" hidden></p>
-      <p class="muted" id="leimos" aria-live="polite" hidden></p>
-      <div id="avisos-lectura"></div>
-      <label for="referencia" id="l-referencia">Número de referencia</label>
-      <input id="referencia" name="referencia" type="text" autocomplete="off" placeholder="La leemos de la captura; revisa que sea la de tu pago." required>
-      <p class="campo-error" id="e-referencia" hidden></p>
-      <!-- Desde dónde pagó: cambia con el método. Con estos datos Mau encuentra el pago en su banco. -->
-      <div id="pagador">
-        <div data-tipo="pago_movil" hidden>
-          <label for="pagador-banco">Banco desde el que pagaste</label>
-          <select id="pagador-banco">
-            <option value="">Elige tu banco</option>
-            <option>BNC</option><option>Mercantil</option><option>Banesco</option><option>Provincial</option>
-            <option>Venezuela</option><option>BFC</option><option>Bancamiga</option><option>Banplus</option><option>Otro</option>
-          </select>
-          <p class="campo-error" id="e-pagador-banco" hidden></p>
-          <label for="pagador-telefono">Teléfono con el que pagaste</label>
-          <input id="pagador-telefono" type="tel" autocomplete="off" placeholder="04141234567">
-          <p class="campo-error" id="e-pagador-telefono" hidden></p>
-          <label for="pagador-cedula">Cédula con la que pagaste</label>
-          <input id="pagador-cedula" type="text" inputmode="numeric" placeholder="V12345678">
-          <p class="campo-error" id="e-pagador-cedula" hidden></p>
-        </div>
-        <div data-tipo="zelle" hidden>
-          <label for="pagador-titular">Titular de la cuenta que envió el Zelle</label>
-          <input id="pagador-titular" type="text" autocomplete="off" placeholder="Como aparece en el banco">
-          <p class="campo-error" id="e-pagador-titular" hidden></p>
-        </div>
-        <div data-tipo="binance" hidden>
-          <label for="pagador-id">Tu Binance ID o nickname</label>
-          <input id="pagador-id" type="text" autocomplete="off">
-          <p class="campo-error" id="e-pagador-id" hidden></p>
+    <h2>Entradas</h2>
+    <div class="grupo">
+      <div class="fila">
+        <label for="cantidad">Preventa<small><span id="precio">$10</span> por entrada</small></label>
+        <div class="paso">
+          <button type="button" id="menos" aria-label="Quitar una entrada"><svg class="i" viewBox="0 0 22 22" aria-hidden="true"><path d="M5 11h12"/></svg></button>
+          <input id="cantidad" name="cantidad" type="number" min="1" max="10" value="1" inputmode="numeric" required>
+          <button type="button" id="mas" aria-label="Agregar una entrada"><svg class="i" viewBox="0 0 22 22" aria-hidden="true"><path d="M5 11h12M11 5v12"/></svg></button>
         </div>
       </div>
-      <label for="nombre">Nombre y apellido</label>
-      <input id="nombre" name="nombre" type="text" autocomplete="name" required>
-      <p class="campo-error" id="e-nombre" hidden></p>
-      <label class="check" id="l-mismo" hidden><input type="checkbox" id="mismo" name="mismo"> <span>Pagué yo: misma cédula y mismo teléfono que el pago móvil</span></label>
-      <label for="cedula">Cédula</label>
-      <input id="cedula" name="cedula" type="text" inputmode="numeric" placeholder="V12345678" required>
-      <p class="campo-error" id="e-cedula" hidden></p>
-      <label for="telefono">Tu WhatsApp</label>
-      <input id="telefono" name="telefono" type="tel" autocomplete="tel" placeholder="04141234567" required>
-      <p class="campo-error" id="e-telefono" hidden></p>
-      <div id="otros-wa"></div>
-      <button class="full" id="enviar">Enviar comprobante</button>
-      <div class="error" id="error" role="alert" hidden></div>
-    </section>
+    </div>
+    <p class="campo-error" id="e-cantidad" hidden></p>
+
+    <fieldset>
+      <legend>Método de pago</legend>
+      <div class="grupo" id="metodos"><p class="muted">Cargando…</p></div>
+    </fieldset>
+    <p class="campo-error" id="e-metodos" role="alert" hidden></p>
+
+    <ol class="pasos">
+      <li>Pagas por transferencia a la cuenta del organizador.</li>
+      <li>Subes la captura del pago aquí mismo.</li>
+      <li>Confirmamos el pago en el banco y te llegan tus entradas con QR.</li>
+    </ol>
+    <p class="contacto">¿Dudas antes de pagar? <a id="wa-dudas" href="#" target="_blank" rel="noopener">Escríbenos por WhatsApp</a></p>
+
+    <div class="barra" id="barra" hidden>
+      <p><span id="resumen"></span><strong class="num" id="total"></strong></p>
+      <button type="button" class="btn" id="pagar">Pagar</button>
+    </div>
+
+    <!-- Pago y reporte: una hoja con dos pasos. Es <dialog>: el foco, Escape y el botón atrás de Android los lleva el navegador. -->
+    <dialog class="hoja" id="hoja" aria-labelledby="t-hoja">
+      <header>
+        <button type="button" id="atras"></button>
+        <h2 id="t-hoja" tabindex="-1"></h2>
+      </header>
+
+      <section id="pago" hidden>
+        <p class="monto num" id="monto"></p>
+        <p class="muted" id="tasa"></p>
+        <button type="button" class="copiar" id="copiar-monto" data-copiar="">Copiar monto</button>
+        <dl class="grupo" id="destino"></dl>
+        <p class="pie-grupo">Paga el monto exacto. Si tu banco cobra comisión, no la descuentes del monto.</p>
+        <button type="button" class="btn" id="ya-pague">Ya pagué, reportar el pago</button>
+      </section>
+
+      <section id="reporte" hidden>
+        <div class="grupo">
+          <div class="foto">
+            <span class="marco"><svg class="i" viewBox="0 0 22 22" aria-hidden="true"><path d="M6 4h10a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V7a3 3 0 0 1 3-3zM4 16l4.500-4.500 3 3L15 11l4 4"/></svg><img id="preview" class="preview" alt="Vista previa de la captura elegida" hidden></span>
+            <label for="captura">Captura del comprobante</label>
+            <input id="captura" name="captura" type="file" accept="image/jpeg,image/png,image/webp" required>
+          </div>
+        </div>
+        <p class="campo-error" id="e-captura" hidden></p>
+        <p class="muted" id="leimos" aria-live="polite" hidden></p>
+        <div id="avisos-lectura"></div>
+        <div class="grupo" style="margin-top:14px">
+          <div class="campo">
+            <label for="referencia" id="l-referencia">Número de referencia</label>
+            <input id="referencia" name="referencia" type="text" autocomplete="off" placeholder="La leemos de la captura; revisa que sea la de tu pago." required>
+            <p class="campo-error" id="e-referencia" hidden></p>
+          </div>
+        </div>
+        <!-- Desde dónde pagó: cambia con el método. Con estos datos Mau encuentra el pago en su banco. -->
+        <div id="pagador">
+          <div class="grupo" data-tipo="pago_movil" hidden>
+            <div class="campo">
+            <label for="pagador-banco">Banco desde el que pagaste</label>
+            <select id="pagador-banco">
+              <option value="">Elige tu banco</option>
+              <option>BNC</option><option>Mercantil</option><option>Banesco</option><option>Provincial</option>
+              <option>Venezuela</option><option>BFC</option><option>Bancamiga</option><option>Banplus</option><option>Otro</option>
+            </select>
+            <p class="campo-error" id="e-pagador-banco" hidden></p>
+            </div>
+            <div class="campo">
+            <label for="pagador-telefono">Teléfono con el que pagaste</label>
+            <input id="pagador-telefono" type="tel" autocomplete="off" placeholder="04141234567">
+            <p class="campo-error" id="e-pagador-telefono" hidden></p>
+            </div>
+            <div class="campo">
+            <label for="pagador-cedula">Cédula con la que pagaste</label>
+            <input id="pagador-cedula" type="text" inputmode="numeric" placeholder="V12345678">
+            <p class="campo-error" id="e-pagador-cedula" hidden></p>
+            </div>
+          </div>
+          <div class="grupo" data-tipo="zelle" hidden>
+            <div class="campo">
+            <label for="pagador-titular">Titular de la cuenta que envió el Zelle</label>
+            <input id="pagador-titular" type="text" autocomplete="off" placeholder="Como aparece en el banco">
+            <p class="campo-error" id="e-pagador-titular" hidden></p>
+            </div>
+          </div>
+          <div class="grupo" data-tipo="binance" hidden>
+            <div class="campo">
+            <label for="pagador-id">Tu Binance ID o nickname</label>
+            <input id="pagador-id" type="text" autocomplete="off">
+            <p class="campo-error" id="e-pagador-id" hidden></p>
+            </div>
+          </div>
+        </div>
+        <div class="grupo">
+          <div class="campo">
+            <label for="nombre">Nombre y apellido</label>
+            <input id="nombre" name="nombre" type="text" autocomplete="name" required>
+            <p class="campo-error" id="e-nombre" hidden></p>
+          </div>
+          <label class="check" id="l-mismo" hidden><input type="checkbox" id="mismo" name="mismo"> <span>Pagué yo: misma cédula y mismo teléfono que el pago móvil</span></label>
+          <div class="campo">
+            <label for="cedula">Cédula</label>
+            <input id="cedula" name="cedula" type="text" inputmode="numeric" placeholder="V12345678" required>
+            <p class="campo-error" id="e-cedula" hidden></p>
+          </div>
+          <div class="campo">
+            <label for="telefono">Tu WhatsApp</label>
+            <input id="telefono" name="telefono" type="tel" autocomplete="tel" placeholder="04141234567" required>
+            <p class="campo-error" id="e-telefono" hidden></p>
+          </div>
+          <div id="otros-wa"></div>
+        </div>
+        <button class="btn" id="enviar">Enviar comprobante</button>
+        <div class="error" id="error" role="alert" hidden></div>
+      </section>
+    </dialog>
   </form>
-
-  <p class="muted contacto">¿Dudas antes de pagar? <a id="wa-dudas" href="#" target="_blank" rel="noopener">Escríbenos por WhatsApp</a></p>
 </main>
 <script>
 addEventListener("DOMContentLoaded", async () => {
   const $ = (id) => document.getElementById(id);
   const f = $("f");
+  const valor = (id) => $(id).value.trim(); // arriba: pintar() la usa al restaurar el borrador
   const REF = { pago_movil: "Referencia del pago móvil", binance: "Order ID de Binance Pay", zelle: "Número de confirmación de Zelle" };
   const DATOS = { banco: "Banco", telefono: "Teléfono", cedula: "Cédula", id: "Binance Pay ID", correo: "Correo Zelle", titular: "Titular" };
   const tipo = (m) => (m.startsWith("pago_movil") ? "pago_movil" : m);
@@ -128,10 +175,11 @@ addEventListener("DOMContentLoaded", async () => {
   }
   const metodos = Object.entries(venta.metodos);
   $("metodos").innerHTML = metodos.length
-    ? metodos.map(([k, m]) => `<label><input type="radio" name="metodo" value="${esc(k)}"> <span>${esc(m.nombre)}<small>${
+    ? metodos.map(([k, m]) => `<label class="fila"><span>${esc(m.nombre)}<small>${
         tipo(k) === "pago_movil" ? `${eur(venta.precio_pm_eur_cents)} por entrada, en Bs a tasa BCV` : `${usd(venta.precio_usd_cents)} por entrada`
-      }</small></span></label>`).join("")
+      }</small></span><input type="radio" name="metodo" value="${esc(k)}"><svg class="i tilde" viewBox="0 0 22 22" aria-hidden="true"><path d="M4.500 11.500l4.500 4.500 9-10"/></svg></label>`).join("")
     : `<p class="aviso">La venta aún no abre.</p>`;
+  $("barra").hidden = !metodos.length;
 
   // Lectura de la captura (issue #7): se sube y se lee al elegirla; la referencia leída se precarga.
   let subida = { file: null, path: null }; // path: promesa de la subida; la misma captura no se sube dos veces
@@ -157,7 +205,7 @@ addEventListener("DOMContentLoaded", async () => {
     const o = lectura.ocr;
     const util = o && o.documentType !== "other" && (o.reference || numero(o.amount) !== null);
     $("leimos").hidden = !lectura.estado;
-    // Mientras se lee: la vista previa late y una línea verde la recorre (t.css .leyendo).
+    // Mientras se lee: la vista previa late (comprador.css .leyendo).
     for (const id of ["preview", "leimos"]) $(id).classList.toggle("leyendo", lectura.estado === "leyendo");
     const linea = lectura.estado === "leyendo" ? "Leyendo el comprobante"
       : util ? `Leímos: ${[montoLeido(o), o.reference && `ref ${o.reference}`,
@@ -194,7 +242,7 @@ addEventListener("DOMContentLoaded", async () => {
     const n = cantidad() ?? otros.children.length + 1; // cantidad inválida: se dejan los campos como están
     while (otros.children.length > n - 1) otros.lastElementChild.remove();
     for (let k = otros.children.length + 2; k <= n; k++) {
-      otros.insertAdjacentHTML("beforeend", `<div>
+      otros.insertAdjacentHTML("beforeend", `<div class="campo">
         <label for="wa-${k}">WhatsApp de la entrada ${k}</label>
         <input id="wa-${k}" type="tel" autocomplete="off" placeholder="04141234567" aria-describedby="ayuda-wa-${k}">
         <p class="muted" id="ayuda-wa-${k}">Le llegará su QR por WhatsApp.</p>
@@ -203,7 +251,9 @@ addEventListener("DOMContentLoaded", async () => {
     }
   }
   camposWa(borrador.whatsapps);
-  f.addEventListener("input", () => guardar("ticketera-borrador", { ...Object.fromEntries(CAMPOS.map((c) => [c, f[c]?.value ?? ""])), whatsapps: whatsapps(), precargada, mismo: $("mismo").checked }));
+  let paso = ""; // "" | pago | reporte: el paso abierto de la hoja; va en el borrador para volver a él tras la app del banco
+  const guardarBorrador = () => enviada || guardar("ticketera-borrador", { ...Object.fromEntries(CAMPOS.map((c) => [c, f[c]?.value ?? ""])), whatsapps: whatsapps(), precargada, mismo: $("mismo").checked, paso });
+  f.addEventListener("input", guardarBorrador);
   // "Pagué yo": la cédula y el WhatsApp del comprador se copian de los del pago móvil mientras esté marcado.
   function copiarPagador() {
     if (!$("mismo").checked || $("l-mismo").hidden) return;
@@ -235,11 +285,17 @@ addEventListener("DOMContentLoaded", async () => {
     $("l-mismo").hidden = !metodo || tipo(metodo) !== "pago_movil";
     copiarPagador();
     pintarLectura();
-    $("precio").textContent = metodo && tipo(metodo) === "pago_movil" ? eur(venta.precio_pm_eur_cents) : usd(venta.precio_usd_cents);
+    const pm = Boolean(metodo) && tipo(metodo) === "pago_movil";
+    const montoBs = pm && cant ? Math.round(cant * venta.precio_pm_eur_cents * venta.tasa_eur) / 100 : null;
+    $("menos").disabled = cant === 1;
+    $("mas").disabled = cant === 10;
+    $("resumen").textContent = cant ? `${cant} ${cant === 1 ? "entrada" : "entradas"}` : "";
+    $("total").textContent = !cant ? "" : pm ? bs(montoBs) : usd(cant * venta.precio_usd_cents);
+    if (metodo) { $("e-metodos").textContent = ""; $("e-metodos").hidden = true; }
+    $("precio").textContent = pm ? eur(venta.precio_pm_eur_cents) : usd(venta.precio_usd_cents);
     if (!metodo || !cant) return;
     const m = venta.metodos[metodo];
-    if (tipo(metodo) === "pago_movil") {
-      const montoBs = Math.round(cant * venta.precio_pm_eur_cents * venta.tasa_eur) / 100;
+    if (pm) {
       $("monto").textContent = bs(montoBs);
       $("copiar-monto").dataset.copiar = bsPlano(montoBs);
       $("tasa").textContent = `${eur(cant * venta.precio_pm_eur_cents)} a tasa BCV del euro ${bs(venta.tasa_eur)} (${fechaCorta(venta.tasa_eur_fecha)})`;
@@ -249,23 +305,71 @@ addEventListener("DOMContentLoaded", async () => {
       $("tasa").textContent = "";
     }
     $("destino").innerHTML = Object.entries(DATOS).filter(([k]) => m[k])
-      .map(([k, t]) => `<dt>${t}</dt><dd>${esc(m[k])}${k === "titular" ? "" : ` <button type="button" class="sec copiar" data-copiar="${esc(m[k])}">Copiar</button>`}</dd>`).join("");
+      .map(([k, t]) => `<div class="fila"><div><dt>${t}</dt><dd>${esc(m[k])}</dd></div>${k === "titular" ? "" : `<button type="button" class="copiar" data-copiar="${esc(m[k])}" aria-label="Copiar ${t.toLowerCase()}">Copiar</button>`}</div>`).join("");
     $("l-referencia").textContent = REF[tipo(metodo)] ?? REF.pago_movil;
-    $("pago").hidden = false;
   }
   f.addEventListener("input", pintar);
-  f.addEventListener("change", (ev) => {
-    if (ev.target.name === "metodo") $("pago").scrollIntoView({ behavior: "smooth", block: "start" });
-  });
   copiarDesde(f);
   pintar();
-  if (borrador.referencia || borrador.nombre) $("reporte").hidden = false;
 
-  $("ya-pague").addEventListener("click", () => {
-    $("reporte").hidden = false;
-    $("reporte").scrollIntoView({ behavior: "smooth", block: "start" });
-    $("referencia").focus({ preventScroll: true });
+  for (const [id, d] of [["menos", -1], ["mas", 1]]) $(id).addEventListener("click", () => {
+    $("cantidad").value = Math.min(10, Math.max(1, (parseInt($("cantidad").value) || 1) + d));
+    $("cantidad").dispatchEvent(new Event("input", { bubbles: true }));
   });
+
+  const hoja = $("hoja");
+  function mostrar(p) {
+    paso = p;
+    if (!p) return hoja.close(); // el evento close guarda
+    const rep = p === "reporte";
+    $("pago").hidden = rep;
+    $("reporte").hidden = !rep;
+    $("t-hoja").textContent = rep ? "Reporta tu pago" : "Paga este monto";
+    $("atras").setAttribute("aria-label", rep ? "Volver a los datos de pago" : "Cerrar");
+    $("atras").innerHTML = `<svg class="i" viewBox="0 0 22 22" aria-hidden="true"><path d="${rep ? "M13.500 4.500L7 11l6.500 6.500" : "M6 6l10 10M16 6L6 16"}"/></svg>`;
+    if (!hoja.open) hoja.showModal();
+    $("t-hoja").focus({ preventScroll: true });
+    guardarBorrador();
+  }
+  hoja.addEventListener("close", () => { paso = ""; guardarBorrador(); });
+  // Toque fuera: el blanco es el propio dialog. Tiene que empezar fuera: soltar ahí una selección de texto no cierra.
+  let fuera = false;
+  hoja.addEventListener("pointerdown", (ev) => { fuera = ev.target === hoja; });
+  hoja.addEventListener("click", (ev) => { if (fuera && ev.target === hoja) mostrar(""); });
+  $("pagar").addEventListener("click", () => {
+    if (!cantidad()) return $("cantidad").focus();
+    if (f.metodo?.value) return mostrar("pago");
+    $("e-metodos").textContent = ERRORES.metodo_invalido;
+    $("e-metodos").hidden = false;
+    $("metodos").scrollIntoView({ behavior: "smooth", block: "center" });
+  });
+  $("ya-pague").addEventListener("click", () => mostrar("reporte"));
+  $("atras").addEventListener("click", () => mostrar(paso === "reporte" ? "pago" : ""));
+  // Deslizar la cabecera hacia abajo cierra la hoja; lo escrito queda en el formulario y en el borrador.
+  {
+    const cab = hoja.querySelector("header");
+    let y0 = null, t0 = 0;
+    cab.addEventListener("pointerdown", (ev) => {
+      if (ev.target.closest("button")) return;
+      y0 = ev.clientY; t0 = ev.timeStamp;
+      cab.setPointerCapture(ev.pointerId);
+      hoja.classList.add("arrastre");
+    });
+    cab.addEventListener("pointermove", (ev) => { if (y0 !== null) hoja.style.translate = `0 ${Math.max(0, ev.clientY - y0)}px`; });
+    const soltar = (ev) => {
+      if (y0 === null) return;
+      const d = ev.clientY - y0, v = d / Math.max(1, ev.timeStamp - t0);
+      y0 = null;
+      hoja.classList.remove("arrastre");
+      hoja.style.translate = "";
+      if (ev.type === "pointerup" && (d > 120 || (d > 30 && v > 0.5))) mostrar("");
+    };
+    cab.addEventListener("pointerup", soltar);
+    cab.addEventListener("pointercancel", soltar);
+  }
+  // Borradores anteriores a la hoja no traen `paso`: con algo escrito del reporte, se vuelve al reporte.
+  const previo = borrador.paso ?? (borrador.referencia || borrador.nombre ? "reporte" : "");
+  if (["pago", "reporte"].includes(previo) && f.metodo?.value && cantidad()) mostrar(previo);
 
   let urlPreview;
   $("captura").addEventListener("change", async () => {
@@ -298,7 +402,6 @@ addEventListener("DOMContentLoaded", async () => {
     if (ocr?.senderName && f.metodo?.value && tipo(f.metodo.value) === "zelle" && !valor("nombre")) precargar("nombre", String(ocr.senderName).slice(0, 80));
     pintarLectura();
   });
-  const valor = (id) => $(id).value.trim();
   // Lo que va en p_pagador: solo las claves del método elegido; crear_orden normaliza.
   const pagador = (m) => ({
     pago_movil: { banco: valor("pagador-banco"), telefono: valor("pagador-telefono"), cedula: valor("pagador-cedula") },
@@ -330,6 +433,7 @@ addEventListener("DOMContentLoaded", async () => {
 
   f.addEventListener("submit", async (ev) => {
     ev.preventDefault();
+    if (paso !== "reporte") return $("pagar").click(); // Enter en la cantidad: el formulario aún no se ve
     $("error").hidden = true;
     const errores = validar();
     if (errores.length) {
@@ -361,8 +465,10 @@ addEventListener("DOMContentLoaded", async () => {
       try { localStorage.removeItem("ticketera-borrador"); } catch {}
       location.href = `orden.html?t=${o.token}`;
     } catch (e) {
+      if (paso !== "reporte") mostrar("reporte"); // cerró la hoja durante el envío: el error vive dentro
       $("error").textContent = e.message;
       $("error").hidden = false;
+      $("error").scrollIntoView({ block: "nearest" });
       boton.disabled = false;
       boton.textContent = "Enviar comprobante";
     }

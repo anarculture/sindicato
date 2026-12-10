@@ -5,17 +5,20 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tu orden · Sindicato</title>
 <link rel="icon" href="data:,">
-<link rel="stylesheet" href="t.css">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&display=swap">
+<link rel="stylesheet" href="comprador.css">
 <script src="qrcode.min.js" defer></script>
 <script src="comun.js" defer></script>
 </head>
-<body>
+<body class="orden">
 <main id="m"><p class="muted" role="status">Cargando…</p></main>
 <script>
 addEventListener("DOMContentLoaded", async () => {
   const m = document.getElementById("m");
   const token = new URLSearchParams(location.search).get("t");
   const ESTADO = { en_revision: "En revisión", aprobada: "Aprobada", rechazada: "Rechazada" };
+  const ICONO = { en_revision: "M11 6v5l3 2", aprobada: "M7 11.500l2.800 2.800L15 8.500", rechazada: "M11 6.500v5M11 15v.1" };
   const METODO = { pago_movil_bnc: "Pago móvil BNC", pago_movil_ubii: "Pago móvil Ubii", binance: "Binance Pay", zelle: "Zelle" };
   const enlace = location.href.split("#")[0];
   const CACHE = `ticketera-orden-${token}`;
@@ -28,36 +31,40 @@ addEventListener("DOMContentLoaded", async () => {
     const qrs = (o.entradas ?? []).map((x) => (typeof x === "string" ? { token: x } : x)).map(({ token: t, ...x }, i) =>
       boleto({ posicion: i + 1, total: o.cantidad, numero: o.numero }, t, `
         ${estadoEnvio(x) ? `<p class="muted envio">${esc(estadoEnvio(x))}</p>` : ""}
-        ${o.cantidad > 1 ? `<a class="btn sec" href="https://wa.me/?text=${encodeURIComponent(`Tu entrada para ${FIESTA.nombre} (${FIESTA.fecha}): ${entradaUrl(t)}`)}" target="_blank" rel="noopener">Enviar esta entrada a un amigo</a>` : ""}`)).join("");
+        ${o.cantidad > 1 ? `<a class="btn" href="https://wa.me/?text=${encodeURIComponent(`Tu entrada para ${FIESTA.nombre} (${FIESTA.fecha}): ${entradaUrl(t)}`)}" target="_blank" rel="noopener">Enviar esta entrada a un amigo</a>` : ""}`)).join("");
 
     const waMio = `https://wa.me/${o.telefono_wa}?text=${encodeURIComponent(`Mi orden #${o.numero} de ${FIESTA.nombre}: ${enlace}`)}`;
+    const x = m.querySelector(".carro")?.scrollLeft; // se repinta cada 30 s: no mover al comprador de su entrada
     m.innerHTML = `
       <h1>Orden #${o.numero}</h1>
-      <p><span class="estado ${o.estado}">${ESTADO[o.estado]}</span>${desdeCache ? ` <span class="muted">· copia guardada, sin conexión</span>` : ""}</p>
-      <div class="fila">
-        <a class="btn" href="${waMio}" target="_blank" rel="noopener">Guardar enlace en mi WhatsApp</a>
-        <button type="button" class="sec" data-copiar="${esc(enlace)}">Copiar enlace</button>
-      </div>
-      ${o.estado === "en_revision" ? `<div class="card espera">
+      <p class="estado ${o.estado}"><svg class="i" viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="9"/><path d="${ICONO[o.estado]}"/></svg>${ESTADO[o.estado]}</p>
+      ${desdeCache ? `<p class="muted">Copia guardada, sin conexión</p>` : ""}
+      ${o.estado === "en_revision" ? `<div class="espera">
         <p><strong>Revisamos cada pago a mano en el banco.</strong> Suele tardar menos de una hora; de noche puede ser a la mañana siguiente.</p>
         <p>Guarda este enlace: aquí aparecerán tus entradas con QR cuando se apruebe. La página se actualiza sola.</p>
-        <p class="muted">¿Pasó mucho tiempo? <a href="${waContacto(`Hola, mi orden #${o.numero} sigue en revisión.`)}" target="_blank" rel="noopener">Escríbenos por WhatsApp</a></p>
       </div>` : ""}
       ${o.estado === "rechazada" ? `<div class="error">
         <p><strong>No pudimos confirmar este pago.</strong>${o.rechazo_motivo ? ` Motivo: ${esc(o.rechazo_motivo)}.` : ""}</p>
-        <p><a class="btn mal" href="${waContacto(`Hola, mi orden #${o.numero} de ${FIESTA.nombre} salió rechazada. ¿Qué pasó?`)}" target="_blank" rel="noopener">Resolverlo por WhatsApp</a></p>
+        <a class="btn" href="${waContacto(`Hola, mi orden #${o.numero} de ${FIESTA.nombre} salió rechazada. ¿Qué pasó?`)}" target="_blank" rel="noopener">Resolverlo por WhatsApp</a>
       </div>` : ""}
       ${o.estado === "aprobada" ? `<div class="aviso"><strong>Haz captura de pantalla de tus QR ahora.</strong> En la puerta sube el brillo y muestra un QR por persona.</div>` : ""}
-      ${qrs}
-      <div class="card"><dl class="datos">
-        <dt>Nombre</dt><dd>${esc(o.nombre)}</dd>
-        <dt>Cédula</dt><dd>${esc(o.cedula)}</dd>
-        <dt>Entradas</dt><dd>${o.cantidad}</dd>
-        <dt>Monto</dt><dd>${o.monto_bs ? bs(o.monto_bs) : usd(o.monto_usd_cents)}</dd>
-        <dt>Pago</dt><dd>${METODO[o.metodo] ?? esc(o.metodo)} · ref. ${esc(o.referencia)}</dd>
-        <dt>Fecha</dt><dd>${fechaHora(o.creada_en)}</dd>
-      </dl></div>
-      <p class="muted">${FIESTA.nombre} · ${FIESTA.dj} · ${FIESTA.fecha} · ${FIESTA.hora} · ${FIESTA.lugar}</p>`;
+      ${qrs ? `<div class="carro" tabindex="0" role="group" aria-label="Tus entradas">${qrs}</div>` : ""}
+      ${qrs && o.cantidad > 1 ? `<div class="puntos" aria-hidden="true">${o.entradas.map((_, i) => `<i${i ? "" : ` class="ya"`}></i>`).join("")}</div>` : ""}
+      <div class="botones">
+        <a class="btn${o.estado === "rechazada" ? " gris" : ""}" href="${waMio}" target="_blank" rel="noopener">Guardar enlace en mi WhatsApp</a>
+        <button type="button" class="btn gris" data-copiar="${esc(enlace)}">Copiar enlace</button>
+      </div>
+      <dl class="grupo">${[["Nombre", o.nombre], ["Cédula", o.cedula], ["Entradas", o.cantidad], ["Monto", o.monto_bs ? bs(o.monto_bs) : usd(o.monto_usd_cents)],
+        ["Pago", METODO[o.metodo] ?? o.metodo], ["Referencia", o.referencia], ["Fecha", fechaHora(o.creada_en)]]
+        .map(([k, v]) => `<div class="fila"><dt>${k}</dt><dd class="num">${esc(v)}</dd></div>`).join("")}</dl>
+      ${o.estado === "en_revision" ? `<p class="contacto">¿Pasó mucho tiempo? <a href="${waContacto(`Hola, mi orden #${o.numero} sigue en revisión.`)}" target="_blank" rel="noopener">Escríbenos por WhatsApp</a></p>` : ""}
+      <p class="pie-grupo">${FIESTA.nombre}, ${FIESTA.dj}. ${FIESTA.fecha[0].toUpperCase()}${FIESTA.fecha.slice(1)}, ${FIESTA.hora}, ${FIESTA.lugar}.</p>`;
+    const carro = m.querySelector(".carro"), puntos = m.querySelectorAll(".puntos i");
+    carro?.addEventListener("scroll", () => {
+      const i = Math.round(carro.scrollLeft / (carro.firstElementChild.offsetWidth + 12));
+      puntos.forEach((p, j) => p.classList.toggle("ya", i === j));
+    }, { passive: true });
+    if (carro && x) carro.scrollLeft = x;
   }
 
   async function cargar() {
@@ -68,12 +75,12 @@ addEventListener("DOMContentLoaded", async () => {
       const copia = leer(CACHE);
       if (e instanceof ErrorRed && copia) { pintar(copia, true); setTimeout(cargar, 30000); return; }
       m.innerHTML = `<p class="error" role="alert">${esc(e.message)}</p>
-        <p><button type="button" class="sec" onclick="location.reload()">Reintentar</button></p>`;
+        <p><button type="button" class="btn gris" onclick="location.reload()">Reintentar</button></p>`;
       return;
     }
     if (!o) {
       m.innerHTML = `<h1>Orden no encontrada</h1><p class="error" role="alert">Revisa el enlace. Si lo copiaste de WhatsApp, abre el enlace completo.</p>
-        <p><a class="btn sec" href="index.html">Comprar entradas</a> <a class="btn sec" href="${waContacto("Hola, no encuentro mi orden de Sindicato.")}" target="_blank" rel="noopener">Escribir por WhatsApp</a></p>`;
+        <div class="botones"><a class="btn" href="index.html">Comprar entradas</a> <a class="btn gris" href="${waContacto("Hola, no encuentro mi orden de Sindicato.")}" target="_blank" rel="noopener">Escribir por WhatsApp</a></div>`;
       return;
     }
     // El propio comprador se manda el enlace: wa.me con su número lleva a su chat "Tú".

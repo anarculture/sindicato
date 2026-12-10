@@ -5,17 +5,14 @@ const API = LOCAL ? "http://127.0.0.1:54321" : "https://votzavrtnkpbapbkghpl.sup
 const KEY = LOCAL ? "sb_publishable_ACJWlzQHlZjBrEguHvfOxg_3BJgxAaH" : "sb_publishable_MYGwjU77DaJaDKOR15MD_g_6Jx_8jHv";
 
 // Datos de la fiesta y contacto humano (WhatsApp del organizador). Un solo lugar para las tres páginas.
-const FIESTA = { nombre: "Sindicato", dj: "La Peste", fecha: "jueves 10 de diciembre", hora: "21:00", lugar: "Studio 74", mapa: "https://www.google.com/maps/search/?api=1&query=Studio+74+Chaca%C3%ADto+Caracas" };
+const FIESTA = { nombre: "Sindicato", dj: "La Peste", fecha: "jueves 10 de diciembre", fechaCorta: "Jue 10 dic", hora: "21:00", lugar: "Studio 74", mapa: "https://www.google.com/maps/search/?api=1&query=Studio+74+Chaca%C3%ADto+Caracas" };
 // Primera orden con boleto de marca; las anteriores conservan el boleto con los tres logos.
 const MARCAS_DESDE = 13;
-// Boletos de marca, en el orden en que rotan; la clase (la clave) lleva el color en t.css.
+// Boletos de marca, en el orden en que rotan; la clase (la clave) lleva el color en comprador.css.
 const MARCAS = {
-  zulia: { nombre: "Cerveza Zulia", bloque: `<div><p class="de">Con el apoyo de</p><p class="quien">Cerveza<br>Zulia</p></div>
-        <img src="logo-zulia.png" alt="" width="80" height="104">` },
-  malportada: { nombre: "Malportada", bloque: `<p class="de">Con el apoyo de</p>
-        <img src="logo-malportada.png" alt="Malportada" width="150" height="116">` },
-  bandera: { nombre: "Bandera", bloque: `<p class="de">Con el apoyo de</p>
-        <img src="logo-bandera.png" alt="Bandera" width="206" height="54">` },
+  zulia: { logo: `<img src="logo-zulia.png" alt="Cerveza Zulia" width="62" height="81">` },
+  malportada: { logo: `<img src="logo-malportada.png" alt="Malportada" width="110" height="85">` },
+  bandera: { logo: `<img src="logo-bandera.png" alt="Bandera" width="170" height="45">` },
 };
 const CONTACTO_WA = "584145287337";
 const waContacto = (texto) => `https://wa.me/${CONTACTO_WA}?text=${encodeURIComponent(texto)}`;
@@ -91,47 +88,38 @@ const estadoEnvio = (x) => (!x?.whatsapp_mascara ? ""
   : `Para el ···${x.whatsapp_mascara} · pendiente de envío`);
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
 
-// Boleto de una entrada, igual en entrada.html y orden.html (las dos cargan qrcode.min.js). Como el pase de
-// cortesía, con el QR antes de los datos para que salga en la captura; `extra` va bajo el código de respaldo.
+// Boleto de una entrada, igual en entrada.html y orden.html (las dos cargan qrcode.min.js). Como un pase de
+// Wallet, con el QR antes de los datos para que salga en la captura; `extra` va bajo el código de respaldo.
 function boleto(e, token, extra = e.whatsapp_mascara ? `<p class="muted">Para el WhatsApp ···${esc(e.whatsapp_mascara)}</p>` : "") {
-  let svg;
-  try { const q = qrcode(0, "M"); q.addData(token); q.make(); svg = q.createSvgTag({ cellSize: 6, margin: 2, scalable: true }); }
+  let svg; // margin 24 = 4 módulos: la zona blanca que pide el estándar, porque el pase es oscuro
+  try { const q = qrcode(0, "M"); q.addData(token); q.make(); svg = q.createSvgTag({ cellSize: 6, margin: 24, scalable: true }); }
   catch { svg = `<p class="error">No se pudo dibujar el QR. Muestra el código de respaldo.</p>`; }
   // Rota por orden y no por entrada: orden.html muestra todas las entradas juntas y la página tiene un solo color.
   const claves = Object.keys(MARCAS);
   const clave = e.numero >= MARCAS_DESDE ? claves[(e.numero - MARCAS_DESDE) % claves.length] : null, marca = MARCAS[clave];
   return `
     <article class="boleto${marca ? ` con-marca ${clave}` : ""}">
-      <div class="boleto-banner">
-        <img src="banner-la-peste.jpg" alt="LA PESTE en letras de burbuja azules sobre fondo naranja; el dúo con lentes de sol y el lineup al lado" width="1080" height="810">
-        <span class="cinta">Entrada general</span>
+      <img src="flyer-la-peste.jpg" alt="LA PESTE en letras de burbuja azules sobre fondo naranja; el dúo con lentes de sol y el lineup al lado" width="840" height="1050">
+      <div class="info">
+        <div><h2>${FIESTA.dj}</h2><p>Entrada ${e.posicion} de ${e.total}</p></div>
+        <p>${FIESTA.fechaCorta}<br>${FIESTA.hora}</p>
       </div>
-      <h1>${FIESTA.nombre}</h1>
-      <p class="sub">${FIESTA.dj} · Entrada ${e.posicion} de ${e.total}</p>
-      ${marca ? `<div class="corte"></div>
-      <div class="marca">
-        ${marca.bloque}
-      </div>` : ""}
-      <div class="corte"></div>
       <div class="qr">
         ${svg}
-        <p class="muted">Código de respaldo: ${token.slice(0, 8)}</p>
+        <p>Código de respaldo: ${token.slice(0, 8)}</p>
         ${extra}
       </div>
-      <div class="corte"></div>
       <dl class="boleto-datos">
-        <div><dt>Fecha</dt><dd>${FIESTA.fecha}</dd></div>
-        <div><dt>Hora</dt><dd>${FIESTA.hora}</dd></div>
         <div><dt>Lugar</dt><dd><a href="${FIESTA.mapa}" target="_blank" rel="noopener">${FIESTA.lugar}</a></dd></div>
+        <div><dt>Acceso</dt><dd>General</dd></div>
         <div><dt>Orden</dt><dd>#${e.numero}</dd></div>
       </dl>
-      ${marca ? `<p class="pie">${marca.nombre} · ${FIESTA.nombre} · ${FIESTA.dj}</p>` : `<div class="corte"></div>
-      <p class="apoyo">Con el apoyo de</p>
-      <div class="patrocinio">
-        <img src="logo-zulia.png" alt="Cerveza Zulia" width="47" height="62">
-        <img src="logo-malportada.png" alt="Malportada" width="62" height="48">
-        <img src="logo-bandera.png" alt="Bandera" width="92" height="24">
-      </div>`}
+      ${marca ? `<div class="apoyo una"><p class="de">Con el apoyo de</p>${marca.logo}</div>` : `<div class="apoyo"><p class="de">Con el apoyo de</p>
+        <div class="logos">
+          <img src="logo-zulia.png" alt="Cerveza Zulia" width="43" height="56">
+          <img src="logo-malportada.png" alt="Malportada" width="65" height="50">
+          <img src="logo-bandera.png" alt="Bandera" width="95" height="25">
+        </div></div>`}
     </article>`;
 }
 
