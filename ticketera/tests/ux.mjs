@@ -325,6 +325,28 @@ await caso("compra: 'Pagué yo' copia cédula y teléfono del pago móvil y los 
   await ctx.close();
 });
 
+await caso("compra: con 'Pagué yo' marcado, recargar al volver del banco deja el formulario vivo y el reporte abierto", async () => {
+  const ctx = await pagina({ tasa: VENTA });
+  const page = await ctx.newPage();
+  const errores = [];
+  page.on("pageerror", (e) => errores.push(e.message));
+  await page.goto(`${URLBASE}/index.html`);
+  await page.waitForSelector("#metodos input");
+  await page.check("input[value=pago_movil_bnc]");
+  await page.click("#ya-pague");
+  await page.fill("#pagador-telefono", "04129988776");
+  await page.fill("#pagador-cedula", "V9876543");
+  await page.check("#mismo");
+  await page.fill("#nombre", "Ana Pérez");
+  await page.reload();
+  await page.waitForSelector("#metodos input");
+  await page.waitForSelector("#reporte:not([hidden])", { timeout: 3000 });
+  a.equal(await page.textContent("#monto"), "Bs 9.930,88", "sin monto tras recargar");
+  a.equal(await page.inputValue("#cedula"), "V9876543", "perdió la cédula copiada");
+  a.deepEqual(errores, [], "error de JavaScript al recargar");
+  await ctx.close();
+});
+
 await caso("lectura: Zelle con comprobante de pago móvil avisa el método y precarga el nombre; no pisa la referencia tecleada", async () => {
   const ctx = await pagina({ tasa: VENTA, storage: { Key: "x" }, lectura: { ocr: OCR_PM, creada_en: "2026-10-27T21:04:00Z" } });
   const page = await ctx.newPage();

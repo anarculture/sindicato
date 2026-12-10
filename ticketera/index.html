@@ -107,6 +107,7 @@
 addEventListener("DOMContentLoaded", async () => {
   const $ = (id) => document.getElementById(id);
   const f = $("f");
+  const valor = (id) => $(id).value.trim(); // arriba: pintar() la usa al restaurar el borrador
   const REF = { pago_movil: "Referencia del pago móvil", binance: "Order ID de Binance Pay", zelle: "Número de confirmación de Zelle" };
   const DATOS = { banco: "Banco", telefono: "Teléfono", cedula: "Cédula", id: "Binance Pay ID", correo: "Correo Zelle", titular: "Titular" };
   const tipo = (m) => (m.startsWith("pago_movil") ? "pago_movil" : m);
@@ -298,7 +299,6 @@ addEventListener("DOMContentLoaded", async () => {
     if (ocr?.senderName && f.metodo?.value && tipo(f.metodo.value) === "zelle" && !valor("nombre")) precargar("nombre", String(ocr.senderName).slice(0, 80));
     pintarLectura();
   });
-  const valor = (id) => $(id).value.trim();
   // Lo que va en p_pagador: solo las claves del método elegido; crear_orden normaliza.
   const pagador = (m) => ({
     pago_movil: { banco: valor("pagador-banco"), telefono: valor("pagador-telefono"), cedula: valor("pagador-cedula") },
