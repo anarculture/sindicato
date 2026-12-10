@@ -85,6 +85,9 @@ addEventListener("DOMContentLoaded", () => {
     try {
       const r = await llamar({ accion: "resumen" });
       $("contador").textContent = `${r.ingresadas} ingresaron de ${r.aprobadas} aprobadas`;
+      // Con red, la lista de respaldo se renueva sola: quien compró después de descargarla no sale rojo sin señal.
+      const l = leer(K_LISTA);
+      if (!l || Date.now() - Date.parse(l.generada_en) > 10 * 60e3) llamar({ accion: "lista" }).then((x) => { guardar(K_LISTA, x); pintarLista(); }, () => {});
     } catch (e) {
       if (!sinRed(e)) throw e;
       contarLocal();

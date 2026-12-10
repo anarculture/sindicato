@@ -984,6 +984,8 @@ await caso("portero sin señal: lista descargada, validación local en cola, ree
   }
   await page.goto(`${URLBASE}/portero.html`);
   await page.waitForSelector("#panel:not([hidden])");
+  await page.waitForSelector("#lista-info:not([hidden])"); // con red se descarga sola, sin tocar el botón
+  a.equal((await ls("ticketera-portero-lista")).entradas.length, 3, "la lista no se descargó sola al entrar");
   await page.click("#descargar");
   await page.waitForSelector("#lista-info:not([hidden])");
   a.equal(await page.textContent("#lista-info"), "Lista del 29/10 20:35 · 3 entradas");
