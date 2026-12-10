@@ -281,10 +281,12 @@ async function datosComprador(page, metodo) {
   await page.fill("#telefono", "04141234567");
 }
 
-await caso("lectura: elegir la captura la sube, la lee y precarga la referencia con 'Leímos'; avisa el monto; no se sube dos veces", async () => {
+await caso("lectura: elegir la captura la sube, la lee y precarga la referencia (con sus ceros) con 'Leímos'; avisa el monto; no se sube dos veces", async () => {
   let leidoPath = null, args = null;
+  // issue #13, punto 5: Provincial imprime ceros a la izquierda; la precarga debe pasar la validación tal cual.
+  const OCR_CEROS = { ...OCR_PM, reference: "00061540227" };
   const ctx = await pagina({ tasa: VENTA, storage: { Key: "x" }, revisar: {},
-    lectura: (b) => ((leidoPath = b.path), { ocr: OCR_PM, creada_en: "2026-10-27T21:04:00Z" }),
+    lectura: (b) => ((leidoPath = b.path), { ocr: OCR_CEROS, creada_en: "2026-10-27T21:04:00Z" }),
     crear_orden: (b) => ((args = b), { numero: 17, token: TOKENS[0] }) });
   const page = await ctx.newPage();
   await page.goto(`${URLBASE}/index.html`);
@@ -295,8 +297,8 @@ await caso("lectura: elegir la captura la sube, la lee y precarga la referencia 
   await page.setInputFiles("#captura", join(tmpdir(), "captura-test.png"));
   await leida(page);
   a.ok(/^[0-9a-f-]{36}\.png$/.test(leidoPath ?? ""), `lectura sin el path subido: ${leidoPath}`);
-  a.equal(await page.inputValue("#referencia"), "61540227", "no precargó la referencia");
-  a.equal(await page.textContent("#leimos"), "Leímos: Bs 9.930,88 · ref 61540227 · 27/10 21:03");
+  a.equal(await page.inputValue("#referencia"), "00061540227", "no precargó la referencia");
+  a.equal(await page.textContent("#leimos"), "Leímos: Bs 9.930,88 · ref 00061540227 · 27/10 21:03");
   a.equal(await page.locator("#avisos-lectura .aviso").count(), 0, "aviso con monto y método correctos");
   await cerrarHoja(page);
   await page.fill("#cantidad", "2");
@@ -311,6 +313,7 @@ await caso("lectura: elegir la captura la sube, la lee y precarga la referencia 
   await datosComprador(page, "pago_movil");
   await page.click("#enviar");
   await page.waitForURL(/orden\.html\?t=/);
+  a.equal(args.p_referencia, "00061540227", "la referencia precargada no llegó intacta a crear_orden");
   a.equal(args.p_captura, leidoPath, "crear_orden recibió otra captura que la leída");
   a.equal(llamadas.filter((c) => c === "storage").length, 1, "la captura se subió más de una vez");
   await ctx.close();
