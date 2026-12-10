@@ -34,7 +34,7 @@ escriben en producción los corre Mau con `!` en Claude Code (el hook se los nie
    hora con cada visita a la página; si el jueves de tarde la página dice "No pudimos actualizar la tasa
    BCV", ver "Si falla la tasa".
 4. Batería y datos del teléfono del portero; una batería externa.
-5. Laptop: correr `!supabase login`. Con la sesión vencida fallan los comandos `supabase` de esta guía, incluida
+5. Laptop: correr `supabase login` en una terminal normal (con `!` en Claude Code falla: pide TTY). Con la sesión vencida fallan los comandos `supabase` de esta guía, incluida
    la venta en mano (el 9-dic estaba vencida). Comprobar con `supabase projects list`.
 
 ## Durante la noche
