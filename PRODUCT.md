@@ -41,7 +41,7 @@ jueves 10 de diciembre de 2026, 21:00, Studio 74 (Chacaíto). La anterior: DJ BA
 ## Durable facts
 
 - Métodos de pago: pago móvil (Bs, se cobra €10 a tasa BCV del euro), Zelle y Binance ($10).
-  En puerta fueron $15 en octubre; para La Peste, sin confirmar. Todo cae a cuentas personales del organizador; nada se verifica contra API bancaria.
+  En puerta, $10 para La Peste (Mau, 9-dic); en octubre fueron $15. Todo cae a cuentas personales del organizador; nada se verifica contra API bancaria.
 - La referencia tiene al menos 6 caracteres y su terminación de 6 (`ordenes.sufijo`) es única por método:
   una misma captura no se vuelve dos órdenes tipeando un dígito de más. Si la terminación que lee la IA
   ya está en otra orden del mismo método, el dictamen es `no_coincide`.
@@ -87,6 +87,6 @@ lector de pantalla, nada transmitido solo por color. El QR se mantiene negro sob
 
 ## Open decisions
 
-- Tarifa de puerta (historia 11 de `docs/user-stories.md`); el check-in (7) ya está hecho.
+- Tarifa de puerta distinta a la preventa (historia 11 de `docs/user-stories.md`): no hace falta para La Peste, cuesta lo mismo; el check-in (7) ya está hecho.
 - ~~Referidos y vendedores (8 a 11c)~~: decidido el 27-oct, sin alicientes por ahora (`docs/referidos.md` queda como borrador).
 - Si la plataforma de PM adopta la misma identidad visual o se queda sobria *(inferido: se queda)*.

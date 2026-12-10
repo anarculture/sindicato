@@ -59,7 +59,7 @@ escriben en producción los corre Mau con `!` en Claude Code (el hook se los nie
 - **Entrada en puerta**: el portero escanea. Verde entra; amarillo ya entró (muestra la hora); rojo no
   existe o la orden no está aprobada. Sin señal, el portero sigue validando contra la lista descargada
   y la cola se sube sola al volver la red; "Ver lista" muestra e imprime la lista de respaldo.
-- **Venta en mano o en puerta**: copiar `supabase/manual/plantilla-venta-manual.sql`, poner nombre,
+- **Venta en mano o en puerta** ($10, igual que la preventa): copiar `supabase/manual/plantilla-venta-manual.sql`, poner nombre,
   método, referencia, monto y los WhatsApp (uno por entrada, `null` si no quiere aviso) y correrla:
   `!supabase db query --linked --project-ref votzavrtnkpbapbkghpl -f <archivo>`. Imprime los tokens
   y vytas avisa a cada número. La venta queda contada en la ticketera (no en el registro manual de la PM).
