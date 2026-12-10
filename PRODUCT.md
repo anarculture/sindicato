@@ -1,12 +1,13 @@
 # PRODUCT.md — Sindicato Baba
 
 Escrito el 26-oct-2026 a partir de `docs/user-stories.md`, `docs/spec-ux-ticketera.md` y las
-decisiones de Mau en sesión. Los puntos marcados *(inferido)* no fueron confirmados palabra por palabra.
+decisiones de Mau en sesión; evento al día el 9-dic-2026. Los puntos marcados *(inferido)* no fueron confirmados palabra por palabra.
 
 ## Product
 
-Plataforma de un colectivo de fiestas en Caracas (Sindicato) para una fecha concreta: DJ BABATR,
-jueves 29 de octubre de 2026, 21:00, CC Chacaíto. Dos piezas en el mismo repo:
+Plataforma de un colectivo de fiestas en Caracas (Sindicato), una fecha a la vez. La actual: La Peste,
+jueves 10 de diciembre de 2026, 21:00, Studio 74 (Chacaíto). La anterior: DJ BABATR, 29 de octubre de
+2026, CC Chacaíto. Dos piezas en el mismo repo:
 
 - **Ticketera** (`ticketera/`): venta de entradas sin pasarela. El comprador paga por transferencia
   a la cuenta personal del organizador, sube la captura, y recibe entradas con QR cuando el
@@ -40,7 +41,7 @@ jueves 29 de octubre de 2026, 21:00, CC Chacaíto. Dos piezas en el mismo repo:
 ## Durable facts
 
 - Métodos de pago: pago móvil (Bs, se cobra €10 a tasa BCV del euro), Zelle y Binance ($10).
-  En puerta $15. Todo cae a cuentas personales del organizador; nada se verifica contra API bancaria.
+  En puerta fueron $15 en octubre; para La Peste, sin confirmar. Todo cae a cuentas personales del organizador; nada se verifica contra API bancaria.
 - La referencia tiene al menos 6 caracteres y su terminación de 6 (`ordenes.sufijo`) es única por método:
   una misma captura no se vuelve dos órdenes tipeando un dígito de más. Si la terminación que lee la IA
   ya está en otra orden del mismo método, el dictamen es `no_coincide`.
@@ -67,8 +68,10 @@ jueves 29 de octubre de 2026, 21:00, CC Chacaíto. Dos piezas en el mismo repo:
 
 ## Brand commitments
 
-- Nombre del evento y del colectivo: **Sindicato Baba**; handle `@SINDICATO.CLUB`.
-- Identidad visual fuente: el flyer (`ticketera/flyer.jpg`): fotocopia en blanco y negro de cables
+- Nombre del colectivo: **Sindicato** (la fecha de octubre fue "Sindicato Baba"). Handle: `@SINDICATO.CLUB` en
+  octubre; el flyer de La Peste dice `@SINDICATO.OCIOSO`.
+- Flyer de La Peste: `docs/flyers/la-peste.png`; su recorte 4:3 es `ticketera/banner-la-peste.jpg`.
+- Identidad visual fuente del sistema: el flyer de octubre (ya no está en el repo): fotocopia en blanco y negro de cables
   y fachada caraqueña, letras cromadas, un solo acento verde neón en el handle. Logos aliados en
   `elements/` (Cerveza Zulia, Bandera, Mal Portada).
 - Boleto por marca, en rotación (Mau, 9-dic-2026): desde la orden 13 (`MARCAS_DESDE` en `ticketera/comun.js`)

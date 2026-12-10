@@ -1,6 +1,6 @@
-# Operativa del jueves 29-oct-2026 — Sindicato Baba, CC Chacaíto, 21:00
+# Operativa del jueves 10-dic-2026 — Sindicato · La Peste, Studio 74 (Chacaíto), 21:00
 
-Guía para la noche, en orden de uso. Escrita el 27-oct con lo que está en producción.
+Guía para la noche, en orden de uso. Escrita el 27-oct para la fiesta anterior y puesta al día el 9-dic.
 Lo que corre solo: aprobación con dictamen `coincide`, avisos por WhatsApp desde vytas (quien responde el aviso recibe sus entradas de vuelta; lo demás pasa a miss v),
 check-in del portero. Lo que toca a Mau: aprobar o rechazar lo `dudoso` y `no coincide`, ventas en mano, imprevistos.
 
@@ -8,15 +8,15 @@ check-in del portero. Lo que toca a Mau: aprobar o rechazar lo `dudoso` y `no co
 
 | Qué | Dónde | Clave |
 |---|---|---|
-| Compra | https://postropicalia.com/sindicato-baba/ | ninguna |
-| Panel de Mau | https://postropicalia.com/sindicato-baba/admin.html | `~/.config/sindicato-baba/admin_clave` |
-| Portero | https://postropicalia.com/sindicato-baba/portero.html | `~/.config/sindicato-baba/portero_clave` |
-| Plataforma del organizador | https://postropicalia.com/sindicato-baba/pm/ | `~/.config/sindicato-baba/pm_clave` |
+| Compra | https://postropicalia.com/sindicato/ | ninguna |
+| Panel de Mau | https://postropicalia.com/sindicato/admin.html | `~/.config/sindicato-baba/admin_clave` |
+| Portero | https://postropicalia.com/sindicato/portero.html | `~/.config/sindicato-baba/portero_clave` |
+| Plataforma del organizador | https://postropicalia.com/sindicato/pm/ | `~/.config/sindicato-baba/pm_clave` |
 | vytas (WhatsApp) | chat de vytas; responde "cuántas llevamos" | — |
 
 Las claves se guardan en el navegador del teléfono la primera vez. Mostrarlas en la laptop con
 `zenity --info --text="$(cat ~/.config/sindicato-baba/portero_clave)"`; nunca por chat.
-Los comandos de abajo se corren desde `~/Code/sindicato-baba/.claude/worktrees/ticketera` y los que
+Los comandos de abajo se corren desde `~/Code/sindicato-baba` y los que
 escriben en producción los corre Mau con `!` en Claude Code (el hook se los niega al agente).
 
 ## Antes de salir de casa (tarde del jueves)
@@ -34,6 +34,8 @@ escriben en producción los corre Mau con `!` en Claude Code (el hook se los nie
    hora con cada visita a la página; si el jueves de tarde la página dice "No pudimos actualizar la tasa
    BCV", ver "Si falla la tasa".
 4. Batería y datos del teléfono del portero; una batería externa.
+5. Laptop: correr `!supabase login`. Con la sesión vencida fallan los comandos `supabase` de esta guía, incluida
+   la venta en mano (el 9-dic estaba vencida). Comprobar con `supabase projects list`.
 
 ## Durante la noche
 
@@ -52,6 +54,8 @@ escriben en producción los corre Mau con `!` en Claude Code (el hook se los nie
   - "Esa referencia ya se usó" al comprar (antes de enviar): o es un intento repetido, o dos pagos reales
     terminan en los mismos 6 dígitos (raro, cerca de 0,5 % con 100 órdenes). El comprador escribe por
     WhatsApp; Mau registra la venta a mano (abajo).
+- **Boletos de distinto color**: es normal. Las órdenes 1 a 12 llevan los tres logos; desde la 13
+  rotan Zulia (azul), Malportada (rojo) y Bandera (negro). Decide el QR, nunca el color.
 - **Entrada en puerta**: el portero escanea. Verde entra; amarillo ya entró (muestra la hora); rojo no
   existe o la orden no está aprobada. Sin señal, el portero sigue validando contra la lista descargada
   y la cola se sube sola al volver la red; "Ver lista" muestra e imprime la lista de respaldo.
