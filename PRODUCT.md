@@ -71,6 +71,10 @@ jueves 29 de octubre de 2026, 21:00, CC Chacaíto. Dos piezas en el mismo repo:
 - Identidad visual fuente: el flyer (`ticketera/flyer.jpg`): fotocopia en blanco y negro de cables
   y fachada caraqueña, letras cromadas, un solo acento verde neón en el handle. Logos aliados en
   `elements/` (Cerveza Zulia, Bandera, Mal Portada).
+- Boleto por marca, en rotación (Mau, 9-dic-2026): desde la orden 13 (`MARCAS_DESDE` en `ticketera/comun.js`)
+  cada orden lleva una sola marca según su número: Zulia, Malportada, Bandera. Las anteriores conservan los
+  tres logos. Rota por orden, no por entrada. El reparto es aproximado: las órdenes rechazadas también gastan
+  número, así que no se le promete a cada marca un tercio exacto.
 - La base visual fue elegida por Mau el 26-oct-2026: "Fotocopia en el poste" (ver `DESIGN.md`).
 
 ## Accessibility
