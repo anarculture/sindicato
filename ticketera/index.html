@@ -413,7 +413,7 @@ addEventListener("DOMContentLoaded", async () => {
   function validar() {
     const errores = [];
     const chk = (id, ok, msg) => { campoError(id, ok ? "" : msg); if (!ok) errores.push(id); };
-    chk("referencia", f.referencia.value.replace(/[^A-Za-z0-9]/g, "").replace(/^0+/, "").length >= 6, ERRORES.referencia_invalida);
+    chk("referencia", f.referencia.value.replace(/[^A-Za-z0-9]/g, "").length >= 6, ERRORES.referencia_invalida); // issue #13: los ceros a la izquierda cuentan (Provincial imprime 000006741)
     chk("captura", Boolean(f.captura.files[0]), "Falta la captura del comprobante.");
     const t = f.metodo?.value ? tipo(f.metodo.value) : null;
     const largo = (id) => [...valor(id)].length >= 2 && [...valor(id)].length <= 80; // caracteres, como length() en SQL

@@ -84,14 +84,28 @@ begin
   end;
   assert err = 'referencia_usada', 'sufijo repetido: error esperado referencia_usada, vino ' || err;
 
-  -- Menos de 6 caracteres tras normalizar no identifican el pago.
+  -- Menos de 6 caracteres no identifican el pago.
   begin
-    perform crear_orden('Beto', '87654321', '04241234567', 1, 'pago_movil_ubii', '0-99.999',
+    perform crear_orden('Beto', '87654321', '04241234567', 1, 'pago_movil_ubii', '9-9.999',
                         '22222222-2222-2222-2222-222222222222.png', array['04241234567'], '{"banco": "Banesco", "telefono": "04247654321", "cedula": "9876543"}');
     assert false, 'referencia de 5 caracteres aceptada';
   exception when others then err := sqlerrm;
   end;
   assert err = 'referencia_invalida', 'referencia corta: error esperado referencia_invalida, vino ' || err;
+
+  -- issue #13: los ceros a la izquierda cuentan tal como los imprime el banco (Provincial: 000006741).
+  r := crear_orden('Beto', '87654321', '04241234567', 1, 'pago_movil_ubii', '000099999',
+                   '88888888-8888-8888-8888-888888888888.png', array['04241234567'], '{"banco": "Banesco", "telefono": "04247654321", "cedula": "9876543"}');
+  assert (r ->> 'numero') is not null, 'referencia con ceros a la izquierda rechazada';
+
+  -- Una referencia de puros ceros normaliza a '' y no identifica el pago.
+  begin
+    perform crear_orden('Beto', '87654321', '04241234567', 1, 'pago_movil_ubii', '000000',
+                        '22222222-2222-2222-2222-222222222222.png', array['04241234567'], '{"banco": "Banesco", "telefono": "04247654321", "cedula": "9876543"}');
+    assert false, 'referencia de puros ceros aceptada';
+  exception when others then err := sqlerrm;
+  end;
+  assert err = 'referencia_invalida', 'puros ceros: error esperado referencia_invalida, vino ' || err;
 
   -- La misma cifra (y la misma terminación) en otro método es otra referencia.
   r := crear_orden('Beto', '87654321', '04241234567', 1, 'zelle', '712283',

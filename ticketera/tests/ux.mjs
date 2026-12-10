@@ -193,7 +193,7 @@ await caso("compra: un WhatsApp por entrada, error antes de registrar, recarga l
   await ctx.close();
 });
 
-await caso("compra: referencia de 5 caracteres marca error sin registrar; con 6 envía", async () => {
+await caso("compra: referencia de 5 caracteres marca error sin registrar; con 6 (ceros incluidos) envía", async () => {
   const ctx = await pagina({ tasa: VENTA, crear_orden: () => ({ numero: 15, token: TOKENS[2] }), storage: { Key: "x" }, revisar: {} });
   const page = await ctx.newPage();
   await page.goto(`${URLBASE}/index.html`);
@@ -201,7 +201,7 @@ await caso("compra: referencia de 5 caracteres marca error sin registrar; con 6 
   await page.check("input[value=pago_movil_bnc]");
   await reportar(page);
   a.equal(await page.getAttribute("#referencia", "placeholder"), "La leemos de la captura; revisa que sea la de tu pago.", "hint de la referencia");
-  await page.fill("#referencia", "0-12.283"); // 5 tras normalizar: el cero a la izquierda no cuenta
+  await page.fill("#referencia", "1-2.283"); // 5 caracteres: no identifican el pago
   await page.selectOption("#pagador-banco", "BNC");
   await page.fill("#pagador-telefono", "04147654321");
   await page.fill("#pagador-cedula", "V9876543");
@@ -216,7 +216,7 @@ await caso("compra: referencia de 5 caracteres marca error sin registrar; con 6 
   a.ok((await page.textContent("#e-referencia")).includes("últimos 6"), "el error no pide los últimos 6");
   a.ok(!llamadas.includes("crear_orden"), "registró con 5 caracteres");
   await foto(page, "03c-compra-referencia-corta");
-  await page.fill("#referencia", "712283");
+  await page.fill("#referencia", "0-12.283"); // issue #13: el cero a la izquierda cuenta, como lo imprime el banco
   await page.click("#enviar");
   await page.waitForURL(/orden\.html\?t=/);
   a.ok(llamadas.includes("crear_orden"), "con 6 caracteres no registró");
