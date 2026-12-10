@@ -146,12 +146,21 @@ input[aria-invalid="true"] { border-color: var(--rojo); }
 .apoyo { text-align: center; color: #56615a; font: var(--label); letter-spacing: 0.02em; margin: 0 0 var(--s2); }
 .patrocinio { display: flex; align-items: center; justify-content: space-evenly; gap: var(--s3); }
 .patrocinio img { display: block; }
-/* Boleto de Cerveza Zulia: el azul de la marca pinta también la página, porque las muescas imitan el fondo. */
-body:has(.boleto.zulia), .zulia .cinta, .zulia .pie, .zulia .corte::before, .zulia .corte::after { background: #06205c; }
-.zulia .cinta, .zulia .pie { color: #fff; }
-.zulia .sub, .zulia .quien { color: #06205c; }
+/* Boletos de marca: el color pinta también la página, porque las muescas imitan el fondo. */
+body:has(.boleto.zulia) { --marca: #06205c; }
+body:has(.boleto.malportada) { --marca: #d00000; } /* el rojo del beso, oscurecido para que el blanco encima pase 4,5:1 */
+body:has(.boleto.bandera) { --marca: #000; }
+/* Separadas: un navegador sin :has() descarta la regla entera, y el boleto debe quedar en negro y legible. */
+body:has(.boleto.con-marca) { background: var(--marca); }
+.con-marca .cinta, .con-marca .pie, .con-marca .corte::before, .con-marca .corte::after { background: var(--marca, var(--negro)); }
+.con-marca .cinta, .con-marca .pie { color: #fff; }
+.con-marca .sub, .con-marca .quien { color: var(--marca); }
+body:has(.boleto.malportada) main > .muted, body:has(.boleto.malportada) main > p > .muted { color: #fff; }
 .marca { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 0 6px; }
 .marca p { margin: 0; }
 .marca .de { color: #56615a; font-size: 14px; }
 .marca .quien { font: var(--display); font-size: 30px; text-transform: uppercase; }
 .boleto .pie { margin: 22px 0 -8px; padding: 14px 8px; border-radius: 14px; text-align: center; font: 600 14px/1.2 Oswald, Impact, "Arial Narrow", sans-serif; letter-spacing: 0.08em; text-transform: uppercase; }
+/* El logo de Bandera es puro texto apaisado: va a todo el ancho, con la línea encima. */
+.bandera .marca { display: block; }
+.bandera .marca img { display: block; width: 100%; height: auto; margin-top: var(--s2); }

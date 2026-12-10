@@ -6,8 +6,17 @@ const KEY = LOCAL ? "sb_publishable_ACJWlzQHlZjBrEguHvfOxg_3BJgxAaH" : "sb_publi
 
 // Datos de la fiesta y contacto humano (WhatsApp del organizador). Un solo lugar para las tres páginas.
 const FIESTA = { nombre: "Sindicato", dj: "La Peste", fecha: "jueves 10 de diciembre", hora: "21:00", lugar: "Studio 74", mapa: "https://www.google.com/maps/search/?api=1&query=Studio+74+Chaca%C3%ADto+Caracas" };
-// Primera orden con el boleto de Cerveza Zulia; las anteriores conservan el boleto con los tres logos.
-const ZULIA_DESDE = 13;
+// Primera orden con boleto de marca; las anteriores conservan el boleto con los tres logos.
+const MARCAS_DESDE = 13;
+// Boletos de marca, en el orden en que rotan; la clase (la clave) lleva el color en t.css.
+const MARCAS = {
+  zulia: { nombre: "Cerveza Zulia", bloque: `<div><p class="de">Con el apoyo de</p><p class="quien">Cerveza<br>Zulia</p></div>
+        <img src="logo-zulia.png" alt="" width="80" height="104">` },
+  malportada: { nombre: "Malportada", bloque: `<p class="de">Con el apoyo de</p>
+        <img src="logo-malportada.png" alt="Malportada" width="150" height="116">` },
+  bandera: { nombre: "Bandera", bloque: `<p class="de">Con el apoyo de</p>
+        <img src="logo-bandera.png" alt="Bandera" width="206" height="54">` },
+};
 const CONTACTO_WA = "584145287337";
 const waContacto = (texto) => `https://wa.me/${CONTACTO_WA}?text=${encodeURIComponent(texto)}`;
 
@@ -88,19 +97,20 @@ function boleto(e, token, extra = e.whatsapp_mascara ? `<p class="muted">Para el
   let svg;
   try { const q = qrcode(0, "M"); q.addData(token); q.make(); svg = q.createSvgTag({ cellSize: 6, margin: 2, scalable: true }); }
   catch { svg = `<p class="error">No se pudo dibujar el QR. Muestra el código de respaldo.</p>`; }
-  const zulia = e.numero >= ZULIA_DESDE;
+  // Rota por orden y no por entrada: orden.html muestra todas las entradas juntas y la página tiene un solo color.
+  const claves = Object.keys(MARCAS);
+  const clave = e.numero >= MARCAS_DESDE ? claves[(e.numero - MARCAS_DESDE) % claves.length] : null, marca = MARCAS[clave];
   return `
-    <article class="boleto${zulia ? " zulia" : ""}">
+    <article class="boleto${marca ? ` con-marca ${clave}` : ""}">
       <div class="boleto-banner">
         <img src="banner-la-peste.jpg" alt="LA PESTE en letras de burbuja azules sobre fondo naranja; el dúo con lentes de sol y el lineup al lado" width="1080" height="810">
         <span class="cinta">Entrada general</span>
       </div>
       <h1>${FIESTA.nombre}</h1>
       <p class="sub">${FIESTA.dj} · Entrada ${e.posicion} de ${e.total}</p>
-      ${zulia ? `<div class="corte"></div>
+      ${marca ? `<div class="corte"></div>
       <div class="marca">
-        <div><p class="de">Con el apoyo de</p><p class="quien">Cerveza<br>Zulia</p></div>
-        <img src="logo-zulia.png" alt="" width="80" height="104">
+        ${marca.bloque}
       </div>` : ""}
       <div class="corte"></div>
       <div class="qr">
@@ -115,7 +125,7 @@ function boleto(e, token, extra = e.whatsapp_mascara ? `<p class="muted">Para el
         <div><dt>Lugar</dt><dd><a href="${FIESTA.mapa}" target="_blank" rel="noopener">${FIESTA.lugar}</a></dd></div>
         <div><dt>Orden</dt><dd>#${e.numero}</dd></div>
       </dl>
-      ${zulia ? `<p class="pie">Cerveza Zulia · ${FIESTA.nombre} · ${FIESTA.dj}</p>` : `<div class="corte"></div>
+      ${marca ? `<p class="pie">${marca.nombre} · ${FIESTA.nombre} · ${FIESTA.dj}</p>` : `<div class="corte"></div>
       <p class="apoyo">Con el apoyo de</p>
       <div class="patrocinio">
         <img src="logo-zulia.png" alt="Cerveza Zulia" width="47" height="62">
