@@ -44,7 +44,9 @@ escriben en producción los corre Mau con `!` en Claude Code (el hook se los nie
   aprueba sola y en menos de 2 minutos cada WhatsApp recibe su entrada desde el número de vytas.
 - **`dudoso` o `no coincide`**: aparece en "Por revisar" del panel con el motivo, la captura y "desde"
   (banco, teléfono y cédula con que pagó). Mau lo busca en la app del banco y aprueba o rechaza. Casos
-  frecuentes y qué hacer:
+  frecuentes y qué hacer (desde el 10-dic el cotejo ya no duda por el formato BDV —la cédula del
+  receptor leída como "Identificación"— ni por comprobantes sin fecha impresa, BNC→BNC y Binance;
+  esos ahora se aprueban solos si todo lo demás cuadra — issue #13, probado con la orden 17):
   - "monto … menor al esperado" por pocos bolívares: la tasa cambió entre que pagó y envió. Si el pago
     está en el banco, aprobar.
   - "destinatario solo por nombre" en Zelle: el comprobante no mostraba el correo. Confirmar en Zelle y
@@ -54,6 +56,9 @@ escriben en producción los corre Mau con `!` en Claude Code (el hook se los nie
   - "Esa referencia ya se usó" al comprar (antes de enviar): o es un intento repetido, o dos pagos reales
     terminan en los mismos 6 dígitos (raro, cerca de 0,5 % con 100 órdenes). El comprador escribe por
     WhatsApp; Mau registra la venta a mano (abajo).
+  - "Escribe al menos los últimos 6 caracteres" con una referencia corta real (Provincial imprime
+    `000007647`): el formulario aún descuenta los ceros iniciales (issue #13, pendiente). El comprador
+    no puede comprar solo; Mau registra la venta a mano (abajo).
 - **Boletos de distinto color**: es normal. Las órdenes 1 a 12 llevan los tres logos; desde la 13
   rotan Zulia (azul), Malportada (rojo) y Bandera (negro). Decide el QR, nunca el color.
 - **Entrada en puerta**: el portero escanea. Verde entra; amarillo ya entró (muestra la hora); rojo no
